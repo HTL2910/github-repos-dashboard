@@ -542,10 +542,18 @@
 
     function applySnapshot(snapshot) {
       userProfile = snapshot.profile || { login: snapshot.owner, public_repos: snapshot.public_repos.length };
-      allRepos = snapshot.public_repos.map(r => ({
-        ...r,
-        category: r.category || categorize(r)
-      }));
+      const pinnedList = Array.isArray(snapshot.pinned_repos) ? snapshot.pinned_repos : [];
+      const pinnedOrder = new Map(pinnedList.map((name, idx) => [String(name || "").toLowerCase(), idx]));
+      allRepos = snapshot.public_repos.map(r => {
+        const key = String(r.name || "").toLowerCase();
+        const pinnedIndex = pinnedOrder.has(key) ? pinnedOrder.get(key) : null;
+        return {
+          ...r,
+          pinned: Boolean(r.pinned) || pinnedIndex !== null,
+          pinnedIndex,
+          category: r.category || categorize(r)
+        };
+      });
       privateRepos = Array.isArray(snapshot.private_repos)
         ? snapshot.private_repos.map(sanitizePrivateRepo).sort((a, b) => a.name.localeCompare(b.name))
         : [];
@@ -717,15 +725,29 @@
         return text.includes(search);
       });
 
-      if (sort === "updated") filtered.sort((a, b) => (b.updated_at || "").localeCompare(a.updated_at || ""));
-      else if (sort === "stars") filtered.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-      else if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      filtered.sort((a, b) => {
+        const aPinned = Boolean(a.pinned);
+        const bPinned = Boolean(b.pinned);
+        if (aPinned !== bPinned) return aPinned ? -1 : 1;
+        if (aPinned && bPinned) {
+          const aIdx = typeof a.pinnedIndex === "number" ? a.pinnedIndex : Number.MAX_SAFE_INTEGER;
+          const bIdx = typeof b.pinnedIndex === "number" ? b.pinnedIndex : Number.MAX_SAFE_INTEGER;
+          if (aIdx !== bIdx) return aIdx - bIdx;
+        }
+        if (sort === "updated") return (b.updated_at || "").localeCompare(a.updated_at || "");
+        if (sort === "stars") return (b.stargazers_count || 0) - (a.stargazers_count || 0);
+        if (sort === "name") return a.name.localeCompare(b.name);
+        return 0;
+      });
 
       filtered.forEach(r => {
         const tr = document.createElement("tr");
 
         const nameCell = document.createElement("th");
         nameCell.scope = "row";
+        if (r.pinned) {
+          nameCell.appendChild(document.createTextNode("📌 "));
+        }
         const repoUrl = safeHttpUrl(r.html_url);
         if (repoUrl) {
           const a = document.createElement("a");
@@ -735,7 +757,7 @@
           a.textContent = r.name;
           nameCell.appendChild(a);
         } else {
-          nameCell.textContent = r.name;
+          nameCell.appendChild(document.createTextNode(r.name));
         }
         tr.appendChild(nameCell);
 

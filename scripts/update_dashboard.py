@@ -195,6 +195,7 @@ def sanitize_public_repo(repo: dict) -> dict:
     return {
         "name": repo.get("name") or "-",
         "html_url": repo.get("html_url") or "",
+        "homepage": _safe_http_url(repo.get("homepage")),
         "description": _clean_description(repo.get("description")),
         "language": repo.get("language"),
         "topics": list(repo.get("topics") or []),
@@ -204,6 +205,7 @@ def sanitize_public_repo(repo: dict) -> dict:
         "open_issues_count": repo.get("open_issues_count", 0),
         "private": False,
         "is_template": bool(repo.get("is_template")),
+        "pinned": bool(repo.get("pinned")),
         "category": categorize_key(repo),
     }
 
@@ -409,17 +411,85 @@ def _render_progress_bar(count: int, total: int, width: int = 12) -> str:
     return ("█" * filled) + ("░" * (width - filled))
 
 
-def _select_featured_repos(public_repos, owner: str, limit: int = 10):
+def get_pinned_repo_names(username: str, public_repos: list[dict]) -> list[str]:
+    """Resolve pinned public repo names from PINNED_REPOS env and GitHub GraphQL pinnedItems."""
+    canonical_by_lower = {
+        (r.get("name") or "").lower(): r.get("name")
+        for r in public_repos
+        if r.get("name")
+    }
+    raw_candidates = [
+        item.strip()
+        for item in os.getenv("PINNED_REPOS", "").split(",")
+        if item.strip()
+    ]
+
+    if TOKEN and username:
+        try:
+            gql_query = (
+                "query($login: String!) { "
+                "user(login: $login) { "
+                "pinnedItems(first: 6, types: REPOSITORY) { "
+                "nodes { ... on Repository { name } } "
+                "} } }"
+            )
+            resp = requests.post(
+                "https://api.github.com/graphql",
+                headers=HEADERS,
+                json={"query": gql_query, "variables": {"login": username}},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if resp.status_code == 200:
+                nodes = (
+                    resp.json()
+                    .get("data", {})
+                    .get("user", {})
+                    .get("pinnedItems", {})
+                    .get("nodes", [])
+                )
+                for node in nodes or []:
+                    if isinstance(node, dict) and node.get("name"):
+                        raw_candidates.append(node["name"].strip())
+        except Exception:
+            pass
+
+    resolved = []
+    seen = set()
+    for name in raw_candidates:
+        key = name.lower()
+        canonical = canonical_by_lower.get(key)
+        if canonical and key not in seen:
+            seen.add(key)
+            resolved.append(canonical)
+    return resolved
+
+
+def _select_featured_repos(public_repos, owner: str, limit: int = 10, pinned_names=None):
+    by_lower = {
+        (r.get("name") or "").lower(): r
+        for r in public_repos
+        if r.get("name")
+    }
+    pinned = []
+    pinned_keys = set()
+    for name in pinned_names or []:
+        key = (name or "").lower()
+        repo = by_lower.get(key)
+        if repo and key != owner.lower() and key not in pinned_keys:
+            pinned_keys.add(key)
+            pinned.append(repo)
+
     candidates = [
         r for r in public_repos
         if (r.get("name") or "").lower() != owner.lower()
+        and (r.get("name") or "").lower() not in pinned_keys
     ]
     # Prioritize repos with a meaningful description so every showcase row tells a clear story
     with_desc = [r for r in candidates if _clean_description(r.get("description")) != "-"]
     without_desc = [r for r in candidates if _clean_description(r.get("description")) == "-"]
     with_desc.sort(key=lambda r: (r.get("updated_at") or "", r.get("stargazers_count", 0)), reverse=True)
     without_desc.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("updated_at") or ""), reverse=True)
-    return (with_desc + without_desc)[:limit]
+    return (pinned + with_desc + without_desc)[:limit]
 
 
 def _adaptive_picture(dark_src: str, light_src: str, alt: str, height: int | None = None) -> str:
@@ -547,7 +617,7 @@ def build_profile_mermaid(display_name: str, public_repos: list[dict], private_c
     return lines
 
 
-def generate_profile_readme(repos, profile=None, include_snake: bool | None = None):
+def generate_profile_readme(repos, profile=None, include_snake: bool | None = None, pinned_names=None):
     now_dt = datetime.now(timezone.utc)
     now = now_dt.strftime("%Y-%m-%d")
     public_repos, private_repos = split_repos(repos)
@@ -661,7 +731,8 @@ def generate_profile_readme(repos, profile=None, include_snake: bool | None = No
 
     language_badges = build_toolchain_badges(public_repos)
     tech_badges = detect_tech_stack_badges(public_repos)
-    featured = _select_featured_repos(public_repos, OWNER, limit=10)
+    featured = _select_featured_repos(public_repos, OWNER, limit=10, pinned_names=pinned_names)
+    pinned_lookup = {(n or "").lower() for n in (pinned_names or [])}
 
     lines = [
         '<div align="center">',
@@ -752,11 +823,16 @@ def generate_profile_readme(repos, profile=None, include_snake: bool | None = No
             url = r["html_url"]
             stars = r.get("stargazers_count", 0)
             star_tag = f" ⭐ {stars}" if stars > 0 else ""
+            pin_tag = "📌 " if name.lower() in pinned_lookup else ""
             lang = r.get("language") or "-"
             updated = (r.get("updated_at") or "")[:10]
             cat = categorize(r)
-            desc = _truncate(_clean_description(r.get("description")).replace("|", "/"), 90)
-            lines.append(f"| [**{name}**]({url}){star_tag} | {cat} | `{lang}` | {desc} | `{updated}` |")
+            homepage = _safe_http_url(r.get("homepage"))
+            desc_budget = 76 if homepage else 90
+            desc = _truncate(_clean_description(r.get("description")).replace("|", "/"), desc_budget)
+            if homepage:
+                desc = f"{desc} · [Live]({homepage})"
+            lines.append(f"| {pin_tag}[**{name}**]({url}){star_tag} | {cat} | `{lang}` | {desc} | `{updated}` |")
     else:
         lines.append("_No public repositories yet._")
 
@@ -883,16 +959,24 @@ def _write_step_summary(owner: str, public_count: int, private_count: int, profi
         f.write("\n".join(lines))
 
 
-def write_dashboard_json(profile, public_repos, private_repos, output_path: str = "data/dashboard.json"):
+def write_dashboard_json(profile, public_repos, private_repos, output_path: str = "data/dashboard.json", pinned_names=None):
     parent = os.path.dirname(output_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
+    pinned_list = list(pinned_names or [])
+    pinned_lookup = {n.lower() for n in pinned_list}
+    sanitized_public = []
+    for r in public_repos:
+        item = sanitize_public_repo(r)
+        item["pinned"] = item["name"].lower() in pinned_lookup
+        sanitized_public.append(item)
     payload = {
         "schema_version": 1,
         "owner": OWNER,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "pinned_repos": pinned_list,
         "profile": sanitize_profile(profile, OWNER, len(public_repos)),
-        "public_repos": [sanitize_public_repo(r) for r in public_repos],
+        "public_repos": sanitized_public,
         "private_repos": [sanitize_private_repo(r) for r in private_repos],
     }
     with open(output_path, "w", encoding="utf-8") as f:
@@ -900,7 +984,7 @@ def write_dashboard_json(profile, public_repos, private_repos, output_path: str 
         f.write("\n")
 
 
-def generate_readme(repos, profile=None):
+def generate_readme(repos, profile=None, pinned_names=None):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     public_repos, private_repos = split_repos(repos)
     private = len(private_repos)
@@ -963,11 +1047,46 @@ def generate_readme(repos, profile=None):
         "- **Hardened Web UI & Scoped Pages Deploy**: `index.html` renders strictly with safe DOM APIs (zero `innerHTML` / inline handlers) and `pages.yml` deploys only `_site/` (`index.html` + `data/dashboard.json`).",
         "- **Adaptive Profile README**: Automatically syncs `{owner}/{owner}/README.md` (auto-detecting `main`/`master` default branch) with light/dark `<picture>` cards, dynamic language & tech-stack badges, project highlights, and auto-detected contribution snake.",
         "",
+    ]
+
+    public_by_lower = {
+        (r.get("name") or "").lower(): r
+        for r in public_repos
+        if r.get("name")
+    }
+    pinned_repos = []
+    seen_pinned = set()
+    for name in pinned_names or []:
+        key = (name or "").lower()
+        repo = public_by_lower.get(key)
+        if repo and key not in seen_pinned:
+            seen_pinned.add(key)
+            pinned_repos.append(repo)
+
+    if pinned_repos:
+        lines.extend([
+            f"## 📌 Pinned Repositories ({len(pinned_repos)})",
+            "",
+            "| Repo | Category | Language | Description | Live |",
+            "|------|----------|----------|-------------|------|",
+        ])
+        for r in pinned_repos:
+            name = r["name"]
+            url = r["html_url"]
+            cat = categorize(r)
+            lang = r.get("language") or "-"
+            desc = _truncate(_clean_description(r.get("description")).replace("|", "/"), 88)
+            homepage = _safe_http_url(r.get("homepage"))
+            live_cell = f"[Live]({homepage})" if homepage else "-"
+            lines.append(f"| 📌 [**{name}**]({url}) | {cat} | `{lang}` | {desc} | {live_cell} |")
+        lines.append("")
+
+    lines.extend([
         "## 📈 Domain Breakdown (Public Repos)",
         "",
         "| Domain | Public Repos | Share |",
         "|--------|-------------:|-------|",
-    ]
+    ])
 
     for cat_key, count in sorted(cat_counts.items(), key=lambda x: (-x[1], x[0])):
         pct = round((count / public) * 100) if public else 0
@@ -1091,17 +1210,18 @@ if __name__ == "__main__":
         sys.exit(1)
 
     public_repos, private_repos = split_repos(repos)
-    print(f"Found {len(repos)} repositories ({len(public_repos)} public, {len(private_repos)} private)")
+    pinned_names = get_pinned_repo_names(OWNER, public_repos)
+    print(f"Found {len(repos)} repositories ({len(public_repos)} public, {len(private_repos)} private; pinned: {pinned_names})")
 
-    readme = generate_readme(repos, profile)
+    readme = generate_readme(repos, profile, pinned_names=pinned_names)
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(readme)
     print("README.md updated")
 
-    write_dashboard_json(profile, public_repos, private_repos)
+    write_dashboard_json(profile, public_repos, private_repos, pinned_names=pinned_names)
     print("data/dashboard.json updated")
 
-    profile_content = generate_profile_readme(repos, profile)
+    profile_content = generate_profile_readme(repos, profile, pinned_names=pinned_names)
     profile_status = update_profile_readme(profile_content)
     _write_step_summary(
         OWNER,

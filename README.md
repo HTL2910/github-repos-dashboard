@@ -5,8 +5,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 [![Open Web Dashboard](https://img.shields.io/badge/Open_Web_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://htl2910.github.io/github-repos-dashboard/) [![View Profile](https://img.shields.io/badge/Profile_HTL2910-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HTL2910/HTL2910) [![Use For Your Profile](https://img.shields.io/badge/Use_For_Your_Profile-16A34A?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public)
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
-**Updated**: `2026-11-27 10:21 UTC`  
-**Total**: **78 repos** (`43` public · `35` private)
+**Updated**: `2026-11-28 16:58 UTC`  
+**Total**: **79 repos** (`44` public · `35` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -22,13 +22,20 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 - **Hardened Web UI & Scoped Pages Deploy**: `index.html` renders strictly with safe DOM APIs (zero `innerHTML` / inline handlers) and `pages.yml` deploys only `_site/` (`index.html` + `data/dashboard.json`).
 - **Adaptive Profile README**: Automatically syncs `{owner}/{owner}/README.md` (auto-detecting `main`/`master` default branch) with light/dark `<picture>` cards, dynamic language & tech-stack badges, project highlights, and auto-detected contribution snake.
 
+## 📌 Pinned Repositories (2)
+
+| Repo | Category | Language | Description | Live |
+|------|----------|----------|-------------|------|
+| 📌 [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | 🌐 Web / Frontend | `JavaScript` | - | [Live](https://htl2910.github.io/Know-profile-github/) |
+| 📌 [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | 🌐 Web / Frontend | `HTML` | Automated overview & manager for all personal GitHub repositories. Helps the owner and… | [Live](https://htl2910.github.io/github-repos-dashboard/) |
+
 ## 📈 Domain Breakdown (Public Repos)
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **21** | `██████░░░░░░` 49% |
-| 🤖 AI / ML | **14** | `████░░░░░░░░` 33% |
-| 🌐 Web / Frontend | **6** | `██░░░░░░░░░░` 14% |
+| 🎮 Unity / Game | **21** | `██████░░░░░░` 48% |
+| 🤖 AI / ML | **14** | `████░░░░░░░░` 32% |
+| 🌐 Web / Frontend | **7** | `██░░░░░░░░░░` 16% |
 | 📁 Other | **2** | `█░░░░░░░░░░░` 5% |
 
 ## 🔒 Private Repos (35)
@@ -116,10 +123,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**OpenCV-with-Python**](https://github.com/HTL2910/OpenCV-with-Python) | `Python` | `2024-11-13` | 0 | OpenCV with Python:Recognition,Detection |
 | [**Graph-based-recommend-system-using-GNN**](https://github.com/HTL2910/Graph-based-recommend-system-using-GNN) | `Jupyter Notebook` | `2024-07-26` | 0 | Đồ án tốt nghiệp |
 
-## 🌐 Web / Frontend (6)
+## 🌐 Web / Frontend (7)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-11-28` | 0 | - |
 | [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `HTML` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
 | [**social-flow-extension**](https://github.com/HTL2910/social-flow-extension) | `JavaScript` | `2026-11-26` | 0 | Social Flow - Chrome/Edge extension for automated page scrolling and configurable… |
 | [**shopee-category-crawler**](https://github.com/HTL2910/shopee-category-crawler) | `JavaScript` | `2026-11-26` | 0 | Chrome extension to crawl multiple Shopee categories with pagination, saved progress… |

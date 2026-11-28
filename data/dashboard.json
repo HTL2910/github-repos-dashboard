@@ -1,7 +1,11 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-11-27T10:21:20Z",
+  "updated_at": "2026-11-28T16:58:35Z",
+  "pinned_repos": [
+    "Know-profile-github",
+    "github-repos-dashboard"
+  ],
   "profile": {
     "login": "HTL2910",
     "name": "Hà Thành Long",
@@ -19,8 +23,25 @@
   },
   "public_repos": [
     {
+      "name": "Know-profile-github",
+      "html_url": "https://github.com/HTL2910/Know-profile-github",
+      "homepage": "https://htl2910.github.io/Know-profile-github/",
+      "description": "-",
+      "language": "JavaScript",
+      "topics": [],
+      "updated_at": "2026-11-28T16:52:18Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": true,
+      "category": "Web / Frontend"
+    },
+    {
       "name": "github-repos-dashboard",
       "html_url": "https://github.com/HTL2910/github-repos-dashboard",
+      "homepage": "https://htl2910.github.io/github-repos-dashboard/",
       "description": "Automated overview & manager for all personal GitHub repositories. Helps the owner and visitors quickly understand projects, statuses, and purposes after long absences.",
       "language": "HTML",
       "topics": [],
@@ -30,11 +51,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": true,
+      "pinned": true,
       "category": "Web / Frontend"
     },
     {
       "name": "social-flow-extension",
       "html_url": "https://github.com/HTL2910/social-flow-extension",
+      "homepage": "",
       "description": "Social Flow - Chrome/Edge extension for automated page scrolling and configurable Facebook feed interaction.",
       "language": "JavaScript",
       "topics": [],
@@ -44,11 +67,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Web / Frontend"
     },
     {
       "name": "shopee-category-crawler",
       "html_url": "https://github.com/HTL2910/shopee-category-crawler",
+      "homepage": "",
       "description": "Chrome extension to crawl multiple Shopee categories with pagination, saved progress, and multi-sheet Excel export.",
       "language": "JavaScript",
       "topics": [],
@@ -58,11 +83,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Web / Frontend"
     },
     {
       "name": "page-harvest",
       "html_url": "https://github.com/HTL2910/page-harvest",
+      "homepage": "",
       "description": "Page Harvest - Chrome/Edge extension to select repeating web items or tables and export to Excel (.xlsx) locally.",
       "language": "JavaScript",
       "topics": [],
@@ -72,11 +99,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Web / Frontend"
     },
     {
       "name": "OCR-Text-In-Vcam",
       "html_url": "https://github.com/HTL2910/OCR-Text-In-Vcam",
+      "homepage": "",
       "description": "Real-time Windows screen OCR (Vietnamese + English ONNX) with timestamped file logging",
       "language": "Python",
       "topics": [],
@@ -86,11 +115,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "FPS-Zombie-Suong-Mu",
       "html_url": "https://github.com/HTL2910/FPS-Zombie-Suong-Mu",
+      "homepage": "",
       "description": "FPS Zombie Sương Mù v6.5 — 3D WebGL/Three.js Survival Horror FPS in Ha Don Village with Thuan Thien Divine Sword",
       "language": "JavaScript",
       "topics": [],
@@ -100,11 +131,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Dungeon-Survivor-3D",
       "html_url": "https://github.com/HTL2910/Dungeon-Survivor-3D",
+      "homepage": "",
       "description": "Dungeon Survivor 3D — WebGL/Three.js Action Survivor with 26 A-Z VFX skills, 6 heroes, 5 bosses & Legendary Divine Swords",
       "language": "JavaScript",
       "topics": [],
@@ -114,11 +147,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "muse-3-vn-realtime-voice-agent",
       "html_url": "https://github.com/HTL2910/muse-3-vn-realtime-voice-agent",
+      "homepage": "",
       "description": "MuseAssistantTeam #3: vn-realtime-voice-agent — AI trợ lý giọng nói realtime trả lời khách hàng",
       "language": "Python",
       "topics": [],
@@ -128,11 +163,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "muse-1-vn-address-autofill",
       "html_url": "https://github.com/HTL2910/muse-1-vn-address-autofill",
+      "homepage": "",
       "description": "Muse Company · nhiệm vụ #1: tôi có một bài toán như này : một cửa hàng bán đồ tiêu dùng cho khách trên Việt Nam qua các đơn đặt giao hàng trên toàn quốc do số lượng khách hàng đặt đơn qua app tăng mỗi ngày có thể đến hàng ngàn đ",
       "language": "Python",
       "topics": [],
@@ -142,11 +179,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "muse-2-multi-account-video-stats",
       "html_url": "https://github.com/HTL2910/muse-2-multi-account-video-stats",
+      "homepage": "",
       "description": "MuseAssistantTeam · #2: multi-account-video-stats — hệ thống quản lý account facebook và tiktok ,youtube để xem video thông số ,hệ thống hoàn thiện quản lý nhiều account ,có dùng proxy",
       "language": "Python",
       "topics": [],
@@ -156,11 +195,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "laya_address_vn",
       "html_url": "https://github.com/HTL2910/laya_address_vn",
+      "homepage": "",
       "description": "Laya Address VN: Browser ONNX & CPU Backend Vietnamese Address Sufficiency Gates (v1, v2) + Offline Ceiling & 300-Sample Audit Toolkit",
       "language": "Python",
       "topics": [],
@@ -170,11 +211,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "HTL2910",
       "html_url": "https://github.com/HTL2910/HTL2910",
+      "homepage": "",
       "description": "Config files for my GitHub profile.",
       "language": null,
       "topics": [
@@ -187,11 +230,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Other"
     },
     {
       "name": "AWS-AI-chatbot",
       "html_url": "https://github.com/HTL2910/AWS-AI-chatbot",
+      "homepage": "",
       "description": "SafeGraph AI - VS Code AI coding assistant with Amazon Bedrock integration, local repository context/RAG, inline edits, and packaged VSIX releases.",
       "language": "TypeScript",
       "topics": [
@@ -219,11 +264,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "bang-cards-deck",
       "html_url": "https://github.com/HTL2910/bang-cards-deck",
+      "homepage": "",
       "description": "-",
       "language": "TypeScript",
       "topics": [],
@@ -233,11 +280,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Web / Frontend"
     },
     {
       "name": "Wocel",
       "html_url": "https://github.com/HTL2910/Wocel",
+      "homepage": "",
       "description": "-",
       "language": "C#",
       "topics": [],
@@ -247,11 +296,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "hypit",
       "html_url": "https://github.com/HTL2910/hypit",
+      "homepage": "",
       "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
       "language": null,
       "topics": [],
@@ -261,11 +312,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "Echo-of-the-Void",
       "html_url": "https://github.com/HTL2910/Echo-of-the-Void",
+      "homepage": "",
       "description": "Echo of the Void là tựa game 2D Precision-Platformer kết hợp Metroidvania nhịp độ nhanh. Kiểm soát Găng Chrono để bẻ cong không gian, hoán đổi tức thì giữa hai tầng thực tại song song, vượt qua các địa hình hiểm trở và giải mã bí ẩn của một dòng thời gian đang sụp đổ.",
       "language": "C#",
       "topics": [],
@@ -275,11 +328,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Full-Stack-Data-Science---Machine-Learning-BootCamp-Course",
       "html_url": "https://github.com/HTL2910/Full-Stack-Data-Science---Machine-Learning-BootCamp-Course",
+      "homepage": "",
       "description": "Learn Udemy Full Stack Data Science & Machine Learning BootCamp Course",
       "language": "Jupyter Notebook",
       "topics": [],
@@ -289,11 +344,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "shorts",
       "html_url": "https://github.com/HTL2910/shorts",
+      "homepage": "",
       "description": "🎥 AI Youtube Shorts video generator using Gemini API for images, voiceovers, music. Docker-ready.",
       "language": "Python",
       "topics": [],
@@ -303,11 +360,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "Interview-Project",
       "html_url": "https://github.com/HTL2910/Interview-Project",
+      "homepage": "",
       "description": "Interview Job test",
       "language": "Python",
       "topics": [],
@@ -317,11 +376,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "education",
       "html_url": "https://github.com/HTL2910/education",
+      "homepage": "",
       "description": "unity 3d",
       "language": "C#",
       "topics": [],
@@ -331,11 +392,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Environmental-Education",
       "html_url": "https://github.com/HTL2910/Environmental-Education",
+      "homepage": "",
       "description": "Environmental Education Unity Game",
       "language": "C#",
       "topics": [],
@@ -345,11 +408,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Farm",
       "html_url": "https://github.com/HTL2910/Farm",
+      "homepage": "",
       "description": "Farming game made in Unity",
       "language": "C#",
       "topics": [],
@@ -359,11 +424,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Chay-Code",
       "html_url": "https://github.com/HTL2910/Chay-Code",
+      "homepage": "",
       "description": "Chay code",
       "language": "Python",
       "topics": [],
@@ -373,11 +440,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "SaveDataUnity",
       "html_url": "https://github.com/HTL2910/SaveDataUnity",
+      "homepage": "",
       "description": "Use Asset Bundles and addressable",
       "language": "ShaderLab",
       "topics": [],
@@ -387,11 +456,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Voice_Game",
       "html_url": "https://github.com/HTL2910/Voice_Game",
+      "homepage": "",
       "description": "use voice to play game",
       "language": "C#",
       "topics": [],
@@ -401,11 +472,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "photon_Game",
       "html_url": "https://github.com/HTL2910/photon_Game",
+      "homepage": "",
       "description": "Photon Game Unity",
       "language": "C#",
       "topics": [],
@@ -415,11 +488,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Whisper-For-Unity",
       "html_url": "https://github.com/HTL2910/Whisper-For-Unity",
+      "homepage": "",
       "description": "Use Whisper for Unity and select Model",
       "language": null,
       "topics": [],
@@ -429,11 +504,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "TestBuildingSystem",
       "html_url": "https://github.com/HTL2910/TestBuildingSystem",
+      "homepage": "",
       "description": "testBuilding System - use System Surival",
       "language": "C#",
       "topics": [],
@@ -443,11 +520,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "JellyField",
       "html_url": "https://github.com/HTL2910/JellyField",
+      "homepage": "",
       "description": "unity clone test Jelly-Field",
       "language": "ShaderLab",
       "topics": [],
@@ -457,11 +536,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Infinity-Ball",
       "html_url": "https://github.com/HTL2910/Infinity-Ball",
+      "homepage": "",
       "description": "unity beginer",
       "language": "ShaderLab",
       "topics": [],
@@ -471,11 +552,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "JavaScript-Project",
       "html_url": "https://github.com/HTL2910/JavaScript-Project",
+      "homepage": "",
       "description": "Learn JavaScript",
       "language": "HTML",
       "topics": [],
@@ -485,11 +568,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Web / Frontend"
     },
     {
       "name": "Web-Scraping_Web-Crawling",
       "html_url": "https://github.com/HTL2910/Web-Scraping_Web-Crawling",
+      "homepage": "",
       "description": "Use Python 3, Selenium, BeautifulSoup and Chromium",
       "language": "Python",
       "topics": [],
@@ -499,11 +584,13 @@
       "open_issues_count": 1,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "URP_Game",
       "html_url": "https://github.com/HTL2910/URP_Game",
+      "homepage": "",
       "description": "Use for URP Project Test",
       "language": "ShaderLab",
       "topics": [],
@@ -513,11 +600,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Game-Developer-3D",
       "html_url": "https://github.com/HTL2910/Game-Developer-3D",
+      "homepage": "",
       "description": "Udemy Course",
       "language": null,
       "topics": [],
@@ -527,11 +616,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Color-Maze-Adventure",
       "html_url": "https://github.com/HTL2910/Color-Maze-Adventure",
+      "homepage": "",
       "description": "Unity Game Color Maze Adventure",
       "language": "ShaderLab",
       "topics": [],
@@ -541,11 +632,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "OpenCV-with-Python",
       "html_url": "https://github.com/HTL2910/OpenCV-with-Python",
+      "homepage": "",
       "description": "OpenCV with Python:Recognition,Detection",
       "language": "Python",
       "topics": [],
@@ -555,11 +648,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "Game-Do_Vui",
       "html_url": "https://github.com/HTL2910/Game-Do_Vui",
+      "homepage": "",
       "description": "unity game 2D",
       "language": "ShaderLab",
       "topics": [],
@@ -569,11 +664,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Power-BI",
       "html_url": "https://github.com/HTL2910/Power-BI",
+      "homepage": "",
       "description": "Hoc Power BI",
       "language": null,
       "topics": [],
@@ -583,11 +680,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Other"
     },
     {
       "name": "UnityLearning",
       "html_url": "https://github.com/HTL2910/UnityLearning",
+      "homepage": "",
       "description": "https://learn.unity.com/ed-pd/course/teach-unity",
       "language": "Mathematica",
       "topics": [],
@@ -597,11 +696,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "Graph-based-recommend-system-using-GNN",
       "html_url": "https://github.com/HTL2910/Graph-based-recommend-system-using-GNN",
+      "homepage": "",
       "description": "Đồ án tốt nghiệp",
       "language": "Jupyter Notebook",
       "topics": [],
@@ -611,11 +712,13 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "AI / ML"
     },
     {
       "name": "Casual-Game",
       "html_url": "https://github.com/HTL2910/Casual-Game",
+      "homepage": "",
       "description": "unity",
       "language": "ShaderLab",
       "topics": [],
@@ -625,11 +728,13 @@
       "open_issues_count": 2,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     },
     {
       "name": "BanMayBay2D",
       "html_url": "https://github.com/HTL2910/BanMayBay2D",
+      "homepage": "",
       "description": "2D unity Basic",
       "language": "C#",
       "topics": [],
@@ -639,6 +744,7 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
+      "pinned": false,
       "category": "Unity / Game"
     }
   ],

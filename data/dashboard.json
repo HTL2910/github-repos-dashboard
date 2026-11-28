@@ -1,10 +1,15 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-11-28T16:58:35Z",
+  "updated_at": "2026-11-28T16:58:50Z",
   "pinned_repos": [
     "Know-profile-github",
-    "github-repos-dashboard"
+    "github-repos-dashboard",
+    "Graph-based-recommend-system-using-GNN",
+    "Infinity-Ball",
+    "SaveDataUnity",
+    "education",
+    "Casual-Game"
   ],
   "profile": {
     "login": "HTL2910",
@@ -12,7 +17,7 @@
     "avatar_url": "https://avatars.githubusercontent.com/u/98273954?v=4",
     "bio": "https://github.com/HTL2910",
     "created_at": "2022-01-23T15:57:35Z",
-    "public_repos": 43,
+    "public_repos": 45,
     "followers": 1,
     "following": 1,
     "company": null,
@@ -39,13 +44,29 @@
       "category": "Web / Frontend"
     },
     {
+      "name": "ChibiGame",
+      "html_url": "https://github.com/HTL2910/ChibiGame",
+      "homepage": "",
+      "description": "3 Gio Sang Roi, Ngu Di! (Just Sleep Already!) - 3D Chibi Insomnia Survival in Unity 6 URP & Blender 4.5",
+      "language": "C#",
+      "topics": [],
+      "updated_at": "2026-11-28T14:25:00Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "Unity / Game"
+    },
+    {
       "name": "github-repos-dashboard",
       "html_url": "https://github.com/HTL2910/github-repos-dashboard",
-      "homepage": "https://htl2910.github.io/github-repos-dashboard/",
+      "homepage": "",
       "description": "Automated overview & manager for all personal GitHub repositories. Helps the owner and visitors quickly understand projects, statuses, and purposes after long absences.",
-      "language": "HTML",
+      "language": "Python",
       "topics": [],
-      "updated_at": "2026-11-27T10:06:20Z",
+      "updated_at": "2026-11-27T10:24:51Z",
       "stargazers_count": 1,
       "forks_count": 1,
       "open_issues_count": 0,
@@ -217,7 +238,7 @@
     {
       "name": "HTL2910",
       "html_url": "https://github.com/HTL2910/HTL2910",
-      "homepage": "",
+      "homepage": "https://github.com/HTL2910",
       "description": "Config files for my GitHub profile.",
       "language": null,
       "topics": [
@@ -302,7 +323,7 @@
     {
       "name": "hypit",
       "html_url": "https://github.com/HTL2910/hypit",
-      "homepage": "",
+      "homepage": "https://hypit.ai",
       "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
       "language": null,
       "topics": [],
@@ -392,7 +413,7 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
-      "pinned": false,
+      "pinned": true,
       "category": "Unity / Game"
     },
     {
@@ -456,7 +477,7 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
-      "pinned": false,
+      "pinned": true,
       "category": "Unity / Game"
     },
     {
@@ -552,7 +573,7 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
-      "pinned": false,
+      "pinned": true,
       "category": "Unity / Game"
     },
     {
@@ -712,7 +733,7 @@
       "open_issues_count": 0,
       "private": false,
       "is_template": false,
-      "pinned": false,
+      "pinned": true,
       "category": "AI / ML"
     },
     {
@@ -728,7 +749,7 @@
       "open_issues_count": 2,
       "private": false,
       "is_template": false,
-      "pinned": false,
+      "pinned": true,
       "category": "Unity / Game"
     },
     {

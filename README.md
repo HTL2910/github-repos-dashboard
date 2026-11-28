@@ -6,7 +6,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Updated**: `2026-11-28 16:58 UTC`  
-**Total**: **79 repos** (`44` public · `35` private)
+**Total**: **80 repos** (`45` public · `35` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -22,21 +22,26 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 - **Hardened Web UI & Scoped Pages Deploy**: `index.html` renders strictly with safe DOM APIs (zero `innerHTML` / inline handlers) and `pages.yml` deploys only `_site/` (`index.html` + `data/dashboard.json`).
 - **Adaptive Profile README**: Automatically syncs `{owner}/{owner}/README.md` (auto-detecting `main`/`master` default branch) with light/dark `<picture>` cards, dynamic language & tech-stack badges, project highlights, and auto-detected contribution snake.
 
-## 📌 Pinned Repositories (2)
+## 📌 Pinned Repositories (7)
 
 | Repo | Category | Language | Description | Live |
 |------|----------|----------|-------------|------|
 | 📌 [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | 🌐 Web / Frontend | `JavaScript` | - | [Live](https://htl2910.github.io/Know-profile-github/) |
-| 📌 [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | 🌐 Web / Frontend | `HTML` | Automated overview & manager for all personal GitHub repositories. Helps the owner and… | [Live](https://htl2910.github.io/github-repos-dashboard/) |
+| 📌 [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | 🌐 Web / Frontend | `Python` | Automated overview & manager for all personal GitHub repositories. Helps the owner and… | - |
+| 📌 [**Graph-based-recommend-system-using-GNN**](https://github.com/HTL2910/Graph-based-recommend-system-using-GNN) | 🤖 AI / ML | `Jupyter Notebook` | Đồ án tốt nghiệp | - |
+| 📌 [**Infinity-Ball**](https://github.com/HTL2910/Infinity-Ball) | 🎮 Unity / Game | `ShaderLab` | unity beginer | - |
+| 📌 [**SaveDataUnity**](https://github.com/HTL2910/SaveDataUnity) | 🎮 Unity / Game | `ShaderLab` | Use Asset Bundles and addressable | - |
+| 📌 [**education**](https://github.com/HTL2910/education) | 🎮 Unity / Game | `C#` | unity 3d | - |
+| 📌 [**Casual-Game**](https://github.com/HTL2910/Casual-Game) | 🎮 Unity / Game | `ShaderLab` | unity | - |
 
 ## 📈 Domain Breakdown (Public Repos)
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **21** | `██████░░░░░░` 48% |
-| 🤖 AI / ML | **14** | `████░░░░░░░░` 32% |
+| 🎮 Unity / Game | **22** | `██████░░░░░░` 49% |
+| 🤖 AI / ML | **14** | `████░░░░░░░░` 31% |
 | 🌐 Web / Frontend | **7** | `██░░░░░░░░░░` 16% |
-| 📁 Other | **2** | `█░░░░░░░░░░░` 5% |
+| 📁 Other | **2** | `█░░░░░░░░░░░` 4% |
 
 ## 🔒 Private Repos (35)
 
@@ -78,10 +83,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **zalo-bot** | - |
 | **Zalo-MiniApp** | Zalo Mini App - vote feature and future mini apps |
 
-## 🎮 Unity / Game (21)
+## 🎮 Unity / Game (22)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**ChibiGame**](https://github.com/HTL2910/ChibiGame) | `C#` | `2026-11-28` | 0 | 3 Gio Sang Roi, Ngu Di! (Just Sleep Already!) - 3D Chibi Insomnia Survival in Unity 6… |
 | [**FPS-Zombie-Suong-Mu**](https://github.com/HTL2910/FPS-Zombie-Suong-Mu) | `JavaScript` | `2026-11-22` | 0 | FPS Zombie Sương Mù v6.5 — 3D WebGL/Three.js Survival Horror FPS in Ha Don Village… |
 | [**Dungeon-Survivor-3D**](https://github.com/HTL2910/Dungeon-Survivor-3D) | `JavaScript` | `2026-11-22` | 0 | Dungeon Survivor 3D — WebGL/Three.js Action Survivor with 26 A-Z VFX skills, 6 heroes… |
 | [**Wocel**](https://github.com/HTL2910/Wocel) | `C#` | `2026-10-08` | 0 | - |
@@ -128,7 +134,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
 | [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-11-28` | 0 | - |
-| [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `HTML` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
+| [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `Python` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
 | [**social-flow-extension**](https://github.com/HTL2910/social-flow-extension) | `JavaScript` | `2026-11-26` | 0 | Social Flow - Chrome/Edge extension for automated page scrolling and configurable… |
 | [**shopee-category-crawler**](https://github.com/HTL2910/shopee-category-crawler) | `JavaScript` | `2026-11-26` | 0 | Chrome extension to crawl multiple Shopee categories with pagination, saved progress… |
 | [**page-harvest**](https://github.com/HTL2910/page-harvest) | `JavaScript` | `2026-11-26` | 0 | Page Harvest - Chrome/Edge extension to select repeating web items or tables and… |

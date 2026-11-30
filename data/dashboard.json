@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-11-30T02:58:42Z",
+  "updated_at": "2026-11-30T07:49:16Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -838,6 +838,10 @@
     {
       "name": "Download_Image_sharepoint",
       "description": "-"
+    },
+    {
+      "name": "face-shake-3d",
+      "description": "3D portrait bust animator (Three.js PBR + MediaPipe 478 landmarks + speed control + RTMP output)"
     },
     {
       "name": "Fit-Snap",

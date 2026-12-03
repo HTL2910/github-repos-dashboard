@@ -5,8 +5,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 [![Open Web Dashboard](https://img.shields.io/badge/Open_Web_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://htl2910.github.io/github-repos-dashboard/) [![View Profile](https://img.shields.io/badge/Profile_HTL2910-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HTL2910/HTL2910) [![Use For Your Profile](https://img.shields.io/badge/Use_For_Your_Profile-16A34A?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public)
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
-**Updated**: `2026-11-30 07:49 UTC`  
-**Total**: **83 repos** (`47` public · `36` private)
+**Updated**: `2026-12-03 04:44 UTC`  
+**Total**: **84 repos** (`46` public · `38` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -35,12 +35,12 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **24** | `██████░░░░░░` 51% |
-| 🤖 AI / ML | **14** | `████░░░░░░░░` 30% |
+| 🎮 Unity / Game | **24** | `██████░░░░░░` 52% |
+| 🤖 AI / ML | **13** | `███░░░░░░░░░` 28% |
 | 🌐 Web / Frontend | **7** | `██░░░░░░░░░░` 15% |
 | 📁 Other | **2** | `█░░░░░░░░░░░` 4% |
 
-## 🔒 Private Repos (36)
+## 🔒 Private Repos (38)
 
 | Repo | Purpose |
 |------|---------|
@@ -62,6 +62,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **hoplongtech_tool_web** | hoplongtech craw |
 | **kahi-ai-pro** | - |
 | **kiem-cu-duong-xua** | Kiếm Cũ Đường Xưa — game nhập vai kiếm hiệp 2.5D chơi trên trình duyệt (Vite + TypeScript + PixiJS) |
+| **laya_address_vn** | Laya Address VN: Browser ONNX & CPU Backend Vietnamese Address Sufficiency Gates (v1, v2) + Offline Ceiling & 300-Sample Audit Toolkit |
 | **Machine-Learning-Model** | Use Machine Learning |
 | **Many-feature** | có các chức năng sau này có thể cần dùng |
 | **Misumi_data_Tool** | tool |
@@ -77,6 +78,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Security_Game** | Security in Game |
 | **shoot-to-win** | - |
 | **SmartPhone-website** | - |
+| **suggest-in-day** | Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX |
 | **Unity_HDRP_Test** | unity project test feature in HDRP |
 | **zalo-bot** | - |
 | **Zalo-MiniApp** | Zalo Mini App - vote feature and future mini apps |
@@ -110,7 +112,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**Casual-Game**](https://github.com/HTL2910/Casual-Game) | `ShaderLab` | `2024-07-26` | 0 | unity |
 | [**BanMayBay2D**](https://github.com/HTL2910/BanMayBay2D) | `C#` | `2024-03-17` | 0 | 2D unity Basic |
 
-## 🤖 AI / ML (14)
+## 🤖 AI / ML (13)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
@@ -118,7 +120,6 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**muse-3-vn-realtime-voice-agent**](https://github.com/HTL2910/muse-3-vn-realtime-voice-agent) | `Python` | `2026-11-22` | 0 | MuseAssistantTeam #3: vn-realtime-voice-agent — AI trợ lý giọng nói realtime trả lời… |
 | [**muse-1-vn-address-autofill**](https://github.com/HTL2910/muse-1-vn-address-autofill) | `Python` | `2026-11-22` | 0 | Muse Company · nhiệm vụ #1: tôi có một bài toán như này : một cửa hàng bán đồ tiêu… |
 | [**muse-2-multi-account-video-stats**](https://github.com/HTL2910/muse-2-multi-account-video-stats) | `Python` | `2026-11-22` | 0 | MuseAssistantTeam · #2: multi-account-video-stats — hệ thống quản lý account facebook… |
-| [**laya_address_vn**](https://github.com/HTL2910/laya_address_vn) | `Python` | `2026-11-22` | 0 | Laya Address VN: Browser ONNX & CPU Backend Vietnamese Address Sufficiency Gates (v1… |
 | [**AWS-AI-chatbot**](https://github.com/HTL2910/AWS-AI-chatbot) | `TypeScript` | `2026-11-04` | 0 | SafeGraph AI - VS Code AI coding assistant with Amazon Bedrock integration, local… |
 | [**hypit**](https://github.com/HTL2910/hypit) | `-` | `2026-10-05` | 0 | Clone any viral video with AI agents. Not just a script, the whole workflow: swap the… |
 | [**Full-Stack-Data-Science---Machine-Learning-BootCamp-Course**](https://github.com/HTL2910/Full-Stack-Data-Science---Machine-Learning-BootCamp-Course) | `Jupyter Notebook` | `2026-09-25` | 0 | Learn Udemy Full Stack Data Science & Machine Learning BootCamp Course |

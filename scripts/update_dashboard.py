@@ -1019,17 +1019,34 @@ def generate_readme(repos, profile=None, pinned_names=None):
     )
 
     cat_counts = Counter(categorize_key(r) for r in public_repos)
+    has_ecosystem_map = os.path.exists("docs/ecosystem-map.html")
+    has_ecosystem_preview = os.path.exists("docs/ecosystem-map-preview.png")
+    ecosystem_url = f"{pages_url.rstrip('/')}/docs/ecosystem-map.html"
+
+    badge_line = (
+        f"[![Open Web Dashboard](https://img.shields.io/badge/Open_Web_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)]({pages_url}) "
+    )
+    if has_ecosystem_map:
+        badge_line += (
+            f"[![Ecosystem Map Archify](https://img.shields.io/badge/Ecosystem_Map-Archify-0EA5E9?style=for-the-badge&logo=diagramsdotnet&logoColor=white)]({ecosystem_url}) "
+        )
+    badge_line += (
+        f"[![View Profile](https://img.shields.io/badge/Profile_{_shields_escape(OWNER)}-1E293B?style=for-the-badge&logo=github&logoColor=white)]({profile_view_url}) "
+        f"[![Use For Your Profile](https://img.shields.io/badge/Use_For_Your_Profile-16A34A?style=for-the-badge&logo=githubactions&logoColor=white)]({use_repo_url})"
+    )
 
     lines = [
         f"# 📊 GitHub Repos Dashboard — {display_name}",
         "",
         "Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data/dashboard.json`), minimal private-repo listing (name + purpose only), and adaptive light/dark Profile README sync.",
         "",
-        f"[![Open Web Dashboard](https://img.shields.io/badge/Open_Web_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)]({pages_url}) "
-        f"[![View Profile](https://img.shields.io/badge/Profile_{_shields_escape(OWNER)}-1E293B?style=for-the-badge&logo=github&logoColor=white)]({profile_view_url}) "
-        f"[![Use For Your Profile](https://img.shields.io/badge/Use_For_Your_Profile-16A34A?style=for-the-badge&logo=githubactions&logoColor=white)]({use_repo_url})",
+        badge_line,
         "",
         f"**Web Dashboard**: [{pages_url}]({pages_url})  ",
+    ]
+    if has_ecosystem_map:
+        lines.append(f"**Ecosystem Architecture Map (Archify)**: [{ecosystem_url}]({ecosystem_url})  ")
+    lines.extend([
         f"**Updated**: `{now}`  ",
         f"**Total**: **{total} repos** (`{public}` public · `{private}` private)",
         "",
@@ -1044,10 +1061,23 @@ def generate_readme(repos, profile=None, pinned_names=None):
         "- **Unified Categorization**: `scripts/update_dashboard.py` and `index.html` share identical priority rules (`topics → keyword tokens → language → Other`), keeping `README.md` and Web UI 100% consistent.",
         "- **Zero Rate-Limit Snapshot**: GitHub Actions publishes `data/dashboard.json` alongside `README.md` so visitors load the dashboard without hitting GitHub's 60 req/hr unauthenticated limit.",
         "- **Privacy-Safe Private Repos**: When `PERSONAL_ACCESS_TOKEN` is configured, private repos are fetched via `/user/repos?affiliation=owner` and stripped down to **name and purpose only** — no links, languages, stars, or timestamps.",
-        "- **Hardened Web UI & Scoped Pages Deploy**: `index.html` renders strictly with safe DOM APIs (zero `innerHTML` / inline handlers) and `pages.yml` deploys only `_site/` (`index.html` + `data/dashboard.json`).",
+        "- **Hardened Web UI & Scoped Pages Deploy**: `index.html` renders strictly with safe DOM APIs (zero `innerHTML` / inline handlers) and `pages.yml` deploys `_site/` (`index.html`, `data/dashboard.json`, and `docs/ecosystem-map.html`).",
         "- **Adaptive Profile README**: Automatically syncs `{owner}/{owner}/README.md` (auto-detecting `main`/`master` default branch) with light/dark `<picture>` cards, dynamic language & tech-stack badges, project highlights, and auto-detected contribution snake.",
-        "",
-    ]
+    ])
+    if has_ecosystem_map:
+        lines.append(
+            "- **Interactive Ecosystem Map (Archify)**: Standalone showcase architecture diagram (`docs/ecosystem-map.html`) mapping the sync pipeline, web workbenches, and core repository clusters."
+        )
+    lines.append("")
+    if has_ecosystem_map and has_ecosystem_preview:
+        lines.extend([
+            "## 🗺️ Ecosystem Architecture Map (Archify)",
+            "",
+            f"<sub>Interactive standalone Archify diagram ([Mở sơ đồ tương tác tại đây]({ecosystem_url})):</sub>",
+            "",
+            f"[![HTL2910 GitHub Ecosystem Architecture](docs/ecosystem-map-preview.png)]({ecosystem_url})",
+            "",
+        ])
 
     public_by_lower = {
         (r.get("name") or "").lower(): r

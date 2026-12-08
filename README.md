@@ -5,6 +5,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 [![Open Web Dashboard](https://img.shields.io/badge/Open_Web_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://htl2910.github.io/github-repos-dashboard/) [![View Profile](https://img.shields.io/badge/Profile_HTL2910-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HTL2910/HTL2910) [![Use For Your Profile](https://img.shields.io/badge/Use_For_Your_Profile-16A34A?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public)
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
+**Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
 **Updated**: `2026-12-03 04:44 UTC`  
 **Total**: **84 repos** (`46` public · `38` private)
 

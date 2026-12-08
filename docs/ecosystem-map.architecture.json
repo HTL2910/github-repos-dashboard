@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HTL2910 GitHub Ecosystem Architecture",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "sync_pipeline",
+        "label": "Static Snapshot Pipeline",
+        "focus": ["github_api", "actions_sync", "snapshot_db", "pages_dash"],
+        "note": "Scheduled Python sync produces zero-rate-limit dashboard.json for GitHub Pages."
+      },
+      {
+        "id": "live_workbench",
+        "label": "Client Workbench & Diagrams",
+        "focus": ["github_api", "know_profile", "pages_dash", "archify_cli"],
+        "note": "Know-profile-github analyzes live profiles and exports Archify specs."
+      },
+      {
+        "id": "project_clusters",
+        "label": "Core Repository Clusters",
+        "focus": ["know_profile", "ai_cluster", "unity_cluster", "automation_cluster"],
+        "note": "79 repositories spanning AI agents, Unity 3D games, and browser automation."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "github_api",
+      "type": "external",
+      "label": "GitHub REST API",
+      "sublabel": "Public + PAT v3",
+      "pos": [40, 90],
+      "size": [155, 64]
+    },
+    {
+      "id": "actions_sync",
+      "type": "backend",
+      "label": "Actions Sync",
+      "sublabel": "update_dashboard.py",
+      "pos": [300, 90],
+      "size": [170, 64]
+    },
+    {
+      "id": "snapshot_db",
+      "type": "database",
+      "label": "Snapshot JSON",
+      "sublabel": "44 public + 35 private",
+      "pos": [575, 90],
+      "size": [175, 64]
+    },
+    {
+      "id": "pages_dash",
+      "type": "frontend",
+      "label": "Repos Dashboard",
+      "sublabel": "github-repos-dashboard",
+      "pos": [855, 90],
+      "size": [180, 64]
+    },
+    {
+      "id": "know_profile",
+      "type": "frontend",
+      "label": "Know-profile-github",
+      "sublabel": "Developer Workbench",
+      "pos": [300, 260],
+      "size": [170, 64]
+    },
+    {
+      "id": "ai_cluster",
+      "type": "backend",
+      "label": "AI & Voice Agents",
+      "sublabel": "muse-3 · AWS-AI · OCR",
+      "pos": [575, 260],
+      "size": [175, 64]
+    },
+    {
+      "id": "archify_cli",
+      "type": "security",
+      "label": "Archify Compiler",
+      "sublabel": "SVG + Showcase Viewer",
+      "pos": [855, 260],
+      "size": [180, 64]
+    },
+    {
+      "id": "unity_cluster",
+      "type": "cloud",
+      "label": "Unity & WebGL",
+      "sublabel": "21 Game Repositories",
+      "pos": [300, 420],
+      "size": [170, 64]
+    },
+    {
+      "id": "automation_cluster",
+      "type": "messagebus",
+      "label": "Browser & CLI Tools",
+      "sublabel": "social-flow · harvest",
+      "pos": [575, 420],
+      "size": [175, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "GitHub Actions & Pages Delivery",
+      "wraps": ["actions_sync", "snapshot_db", "pages_dash", "archify_cli"]
+    },
+    {
+      "kind": "region",
+      "label": "Analyzed Developer Portfolio",
+      "wraps": ["know_profile", "ai_cluster", "unity_cluster", "automation_cluster"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "fetch_snapshot",
+      "from": "github_api",
+      "to": "actions_sync",
+      "label": "cron / PAT"
+    },
+    {
+      "id": "write_json",
+      "from": "actions_sync",
+      "to": "snapshot_db",
+      "label": "commit JSON"
+    },
+    {
+      "id": "serve_dash",
+      "from": "snapshot_db",
+      "to": "pages_dash",
+      "label": "zero-quota load"
+    },
+    {
+      "id": "live_query",
+      "from": "github_api",
+      "to": "know_profile",
+      "label": "live REST",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "classify_ai",
+      "from": "know_profile",
+      "to": "ai_cluster",
+      "label": "heuristic + README"
+    },
+    {
+      "id": "export_archify",
+      "from": "ai_cluster",
+      "to": "archify_cli",
+      "label": "spec JSON"
+    },
+    {
+      "id": "dash_links_diagram",
+      "from": "pages_dash",
+      "to": "archify_cli",
+      "label": "embeds map",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 66
+    },
+    {
+      "id": "classify_unity",
+      "from": "know_profile",
+      "to": "unity_cluster",
+      "label": "Game / 3D",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 60
+    },
+    {
+      "id": "classify_auto",
+      "from": "ai_cluster",
+      "to": "automation_cluster",
+      "label": "CLI / Ext",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 60
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dual-Surface Discovery",
+      "items": [
+        "github-repos-dashboard serves instant static metadata from dashboard.json",
+        "Know-profile-github analyzes any arbitrary GitHub handle live"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Portfolio Footprint",
+      "items": [
+        "79 repositories total (44 public, 35 privacy-stripped private)",
+        "21 Unity/WebGL games, 14 AI/ML tools, 7 Web/Frontend apps"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Archify Integration",
+      "items": [
+        "Interactive browser SVG architecture mode inside Know-profile-github",
+        "CLI showcase-validated ecosystem diagram bundled with GitHub Pages"
+      ]
+    }
+  ]
+}

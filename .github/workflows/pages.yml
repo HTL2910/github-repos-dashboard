@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'data/dashboard.json'
+      - 'docs/**'
       - '.github/workflows/pages.yml'
   workflow_run:
     workflows: ["Update Repos Dashboard"]
@@ -57,10 +58,13 @@ jobs:
       - name: Assemble static site
         if: steps.pages_check.outputs.ready == 'true'
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/docs
           cp index.html _site/index.html
           if [ -f data/dashboard.json ]; then
             cp data/dashboard.json _site/data/dashboard.json
+          fi
+          if [ -f docs/ecosystem-map.html ]; then
+            cp docs/ecosystem-map.html _site/docs/ecosystem-map.html
           fi
       - name: Setup Pages
         if: steps.pages_check.outputs.ready == 'true'

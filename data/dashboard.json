@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-03T04:44:49Z",
+  "updated_at": "2026-12-08T04:29:08Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -24,6 +24,22 @@
     "html_url": "https://github.com/HTL2910"
   },
   "public_repos": [
+    {
+      "name": "Know-profile-github",
+      "html_url": "https://github.com/HTL2910/Know-profile-github",
+      "homepage": "https://htl2910.github.io/Know-profile-github/",
+      "description": "-",
+      "language": "JavaScript",
+      "topics": [],
+      "updated_at": "2026-12-08T02:57:42Z",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": true,
+      "category": "Web / Frontend"
+    },
     {
       "name": "vfx-studio-1000",
       "html_url": "https://github.com/HTL2910/vfx-studio-1000",
@@ -55,22 +71,6 @@
       "is_template": false,
       "pinned": false,
       "category": "Unity / Game"
-    },
-    {
-      "name": "Know-profile-github",
-      "html_url": "https://github.com/HTL2910/Know-profile-github",
-      "homepage": "https://htl2910.github.io/Know-profile-github/",
-      "description": "-",
-      "language": "JavaScript",
-      "topics": [],
-      "updated_at": "2026-11-28T16:52:18Z",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "private": false,
-      "is_template": false,
-      "pinned": true,
-      "category": "Web / Frontend"
     },
     {
       "name": "ChibiGame",
@@ -922,6 +922,10 @@
     {
       "name": "suggest-in-day",
       "description": "Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX"
+    },
+    {
+      "name": "tiktok-multi-channel-manager",
+      "description": "-"
     },
     {
       "name": "Unity_HDRP_Test",

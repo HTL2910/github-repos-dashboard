@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-03 04:44 UTC`  
-**Total**: **84 repos** (`46` public · `38` private)
+**Updated**: `2026-12-08 04:29 UTC`  
+**Total**: **85 repos** (`46` public · `39` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -48,7 +48,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | 🌐 Web / Frontend | **7** | `██░░░░░░░░░░` 15% |
 | 📁 Other | **2** | `█░░░░░░░░░░░` 4% |
 
-## 🔒 Private Repos (38)
+## 🔒 Private Repos (39)
 
 | Repo | Purpose |
 |------|---------|
@@ -87,6 +87,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **shoot-to-win** | - |
 | **SmartPhone-website** | - |
 | **suggest-in-day** | Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX |
+| **tiktok-multi-channel-manager** | - |
 | **Unity_HDRP_Test** | unity project test feature in HDRP |
 | **zalo-bot** | - |
 | **Zalo-MiniApp** | Zalo Mini App - vote feature and future mini apps |
@@ -142,7 +143,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
-| [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-11-28` | 0 | - |
+| [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-12-08` | 1 | - |
 | [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `Python` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
 | [**social-flow-extension**](https://github.com/HTL2910/social-flow-extension) | `JavaScript` | `2026-11-26` | 0 | Social Flow - Chrome/Edge extension for automated page scrolling and configurable… |
 | [**shopee-category-crawler**](https://github.com/HTL2910/shopee-category-crawler) | `JavaScript` | `2026-11-26` | 0 | Chrome extension to crawl multiple Shopee categories with pagination, saved progress… |

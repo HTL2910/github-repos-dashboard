@@ -240,6 +240,49 @@ def split_repos(repos):
     return public_repos, private_repos
 
 
+def resolve_auth_headers():
+    """Validate PERSONAL_ACCESS_TOKEN; fall back to GITHUB_TOKEN on 401 so public sync never aborts."""
+    global PERSONAL_TOKEN
+    if not PERSONAL_TOKEN:
+        return
+    try:
+        resp = requests.get("https://api.github.com/user", headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    except requests.RequestException as exc:
+        print(f"Could not validate PERSONAL_ACCESS_TOKEN ({exc}); keeping current headers")
+        return
+    if resp.status_code == 401:
+        print("PERSONAL_ACCESS_TOKEN expired/invalid (401); falling back to GITHUB_TOKEN (preserving cached private repo list if present)")
+        PERSONAL_TOKEN = None
+        fallback_token = os.getenv("GITHUB_TOKEN")
+        if fallback_token:
+            HEADERS["Authorization"] = f"Bearer {fallback_token}"
+        else:
+            HEADERS.pop("Authorization", None)
+
+
+def load_cached_private_repos(owner: str, snapshot_path: str = "data/dashboard.json") -> list[dict]:
+    if not os.path.exists(snapshot_path):
+        return []
+    try:
+        with open(snapshot_path, encoding="utf-8") as f:
+            snapshot = json.load(f)
+    except (OSError, ValueError):
+        return []
+    snap_owner = (snapshot.get("owner") or "").strip().lower()
+    if snap_owner and snap_owner != owner.strip().lower():
+        return []
+    cached = []
+    for item in snapshot.get("private_repos") or []:
+        if not isinstance(item, dict) or not item.get("name"):
+            continue
+        cached.append({
+            "name": str(item["name"]),
+            "description": item.get("description") or "-",
+            "private": True,
+        })
+    return cached
+
+
 def _get_authenticated_login():
     if not PERSONAL_TOKEN:
         return None
@@ -672,6 +715,11 @@ def generate_profile_readme(repos, profile=None, include_snake: bool | None = No
     top_badges = [
         f'<a href="{dashboard_url}"><img alt="Interactive Dashboard" src="https://img.shields.io/badge/Interactive_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white"></a>',
     ]
+    if os.path.exists("docs/ecosystem-map.html"):
+        eco_url = f"{dashboard_url.rstrip('/')}/docs/ecosystem-map.html"
+        top_badges.append(
+            f'<a href="{eco_url}"><img alt="Ecosystem Map" src="https://img.shields.io/badge/Ecosystem_Map-Archify-0EA5E9?style=for-the-badge&logo=diagramsdotnet&logoColor=white"></a>'
+        )
     blog_url = _safe_http_url(prof.get("blog"))
     if blog_url:
         if "itch.io" in blog_url.lower():
@@ -1444,6 +1492,7 @@ def generate_analytics_svgs(profile, public_repos, private_repos, output_dir="do
 
 if __name__ == "__main__":
     print(f"Generating dashboard for: {OWNER}")
+    resolve_auth_headers()
     print(f"Using personal token: {bool(PERSONAL_TOKEN)}")
     profile = get_profile(OWNER)
     try:
@@ -1451,6 +1500,12 @@ if __name__ == "__main__":
     except RuntimeError as exc:
         print(f"Aborting update to preserve existing files: {exc}", file=sys.stderr)
         sys.exit(1)
+
+    if not PERSONAL_TOKEN and not any(r.get("private") for r in repos):
+        cached_priv = load_cached_private_repos(OWNER)
+        if cached_priv:
+            print(f"Preserving {len(cached_priv)} cached private repo entries from data/dashboard.json")
+            repos = list(repos) + cached_priv
 
     public_repos, private_repos = split_repos(repos)
     pinned_names = get_pinned_repo_names(OWNER, public_repos)

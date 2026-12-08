@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - 'README.md'
       - 'data/dashboard.json'
+      - 'docs/cards/**'
 
 concurrency:
   group: "update-dashboard"
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add README.md data/dashboard.json
+          git add README.md data/dashboard.json docs/cards
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto-update dashboard [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"

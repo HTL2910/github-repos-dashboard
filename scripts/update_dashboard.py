@@ -5,7 +5,9 @@ Produces README.md, data/dashboard.json (zero-rate-limit web snapshot),
 and updates the user's profile README (username/username) when PAT is set.
 """
 import base64
+import html
 import json
+import math
 import os
 import re
 import sys
@@ -700,33 +702,15 @@ def generate_profile_readme(repos, profile=None, include_snake: bool | None = No
     meta_parts.append(repo_meta)
     meta_parts.append(f"🕒 Synced {now}")
 
-    # Adaptive light/dark GitHub stats cards (side-by-side)
-    stats_dark = (
-        f"https://github-readme-stats.vercel.app/api?username={OWNER}"
-        f"&show_icons=true&include_all_commits=true&count_private=true"
-        f"&theme=tokyonight&hide_border=true&bg_color=0d1117&cache_bust={cache_bust}"
-    )
-    stats_light = (
-        f"https://github-readme-stats.vercel.app/api?username={OWNER}"
-        f"&show_icons=true&include_all_commits=true&count_private=true"
-        f"&theme=default&border_color=d0d7de&bg_color=ffffff&title_color=1d4ed8&icon_color=4f46e5&cache_bust={cache_bust}"
-    )
-    langs_dark = (
-        f"https://github-readme-stats.vercel.app/api/top-langs/?username={OWNER}"
-        f"&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0d1117&cache_bust={cache_bust}"
-    )
-    langs_light = (
-        f"https://github-readme-stats.vercel.app/api/top-langs/?username={OWNER}"
-        f"&layout=compact&langs_count=8&theme=default&border_color=d0d7de&bg_color=ffffff&title_color=1d4ed8&cache_bust={cache_bust}"
-    )
-    trophies_dark = (
-        f"https://github-profile-trophy.vercel.app/?username={OWNER}"
-        f"&theme=tokyonight&no-frame=true&no-bg=true&row=1&column=6&margin-w=6&cache_bust={cache_bust}"
-    )
-    trophies_light = (
-        f"https://github-profile-trophy.vercel.app/?username={OWNER}"
-        f"&theme=flat&no-frame=true&no-bg=true&row=1&column=6&margin-w=6&cache_bust={cache_bust}"
-    )
+    # Self-hosted deterministic Dark & Light SVG cards stored under docs/cards/
+    cards_branch = os.getenv("GITHUB_REF_NAME") or "main"
+    cards_base_url = f"https://raw.githubusercontent.com/{OWNER}/{REPO_NAME}/{cards_branch}/docs/cards"
+    stats_dark = f"{cards_base_url}/stats-dark.svg?v={cache_bust}"
+    stats_light = f"{cards_base_url}/stats-light.svg?v={cache_bust}"
+    langs_dark = f"{cards_base_url}/langs-dark.svg?v={cache_bust}"
+    langs_light = f"{cards_base_url}/langs-light.svg?v={cache_bust}"
+    trophies_dark = f"{cards_base_url}/milestones-dark.svg?v={cache_bust}"
+    trophies_light = f"{cards_base_url}/milestones-light.svg?v={cache_bust}"
     snake_urls = _resolve_snake_urls(OWNER, include_snake=include_snake)
 
     language_badges = build_toolchain_badges(public_repos)
@@ -1229,6 +1213,235 @@ def generate_readme(repos, profile=None, pinned_names=None):
     return "\n".join(lines)
 
 
+LANG_CARD_COLORS = {
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Python": "#3572A5",
+    "C#": "#178600",
+    "C++": "#f34b7d",
+    "C": "#555555",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "ShaderLab": "#222c37",
+    "Jupyter Notebook": "#DA5B0B",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "Java": "#b07219",
+    "Kotlin": "#A97BFF",
+    "Shell": "#89e051",
+    "Vue": "#41b883",
+    "Mathematica": "#dd1100",
+}
+
+SVG_CARD_THEMES = {
+    "dark": {
+        "bg": "#0d1117",
+        "surface": "#161b22",
+        "border": "#30363d",
+        "title": "#38bdf8",
+        "text": "#e6edf3",
+        "muted": "#8b949e",
+        "track": "#21262d",
+        "accent": "#34d399",
+        "pill_bg": "#1e293b",
+    },
+    "light": {
+        "bg": "#ffffff",
+        "surface": "#f6f8fa",
+        "border": "#d0d7de",
+        "title": "#1d4ed8",
+        "text": "#1f2328",
+        "muted": "#656d76",
+        "track": "#eaeef2",
+        "accent": "#059669",
+        "pill_bg": "#eef2ff",
+    },
+}
+
+
+def _svg_escape(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def _render_stats_card_svg(display_name, metrics, theme_name):
+    t = SVG_CARD_THEMES[theme_name]
+    w, h = 436, 188
+    pct_orig = metrics["orig_pct"]
+    radius = 30
+    circumference = round(2 * math.pi * radius, 2)
+    dash_filled = round(circumference * (pct_orig / 100.0), 2)
+
+    rows = [
+        ("Repositories", f"{metrics['total_repos']} ({metrics['public_count']} pub · {metrics['private_count']} priv)"),
+        ("Original Code", f"{metrics['orig_count']} / {metrics['public_count']} ({pct_orig}%)"),
+        ("Stars & Forks", f"{metrics['total_stars']} ★  ·  {metrics['total_forks']} forks"),
+        ("Active (≤90d)", f"{metrics['active_90d']} repositories"),
+        ("Followers", f"{metrics['followers']} followers · {metrics['following']} following"),
+    ]
+    rows_svg = []
+    for idx, (lbl, val) in enumerate(rows):
+        y = 58 + idx * 24
+        rows_svg.append(
+            f'<text x="20" y="{y}" font-size="12" font-weight="600" fill="{t["muted"]}">{_svg_escape(lbl)}</text>'
+            f'<text x="122" y="{y}" font-size="12.5" font-weight="600" fill="{t["text"]}">{_svg_escape(val)}</text>'
+        )
+
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Stats">',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+        f'  <text x="20" y="30" font-size="15" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["title"]}">{_svg_escape(display_name)} · GitHub Stats</text>',
+        f'  <g font-family="Segoe UI, Ubuntu, sans-serif">{"".join(rows_svg)}</g>',
+        f'  <g transform="translate(366, 102)">',
+        f'    <circle r="{radius}" fill="none" stroke="{t["track"]}" stroke-width="7"/>',
+        f'    <circle r="{radius}" fill="none" stroke="{t["accent"]}" stroke-width="7" stroke-linecap="round" '
+        f'stroke-dasharray="{dash_filled} {circumference}" transform="rotate(-90)"/>',
+        f'    <text x="0" y="-2" text-anchor="middle" font-size="15" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["text"]}">{pct_orig}%</text>',
+        f'    <text x="0" y="14" text-anchor="middle" font-size="9.5" font-weight="600" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["muted"]}">ORIGINAL</text>',
+        f'  </g>',
+        '</svg>',
+    ])
+
+
+def _render_langs_card_svg(lang_entries, total_tagged, theme_name):
+    t = SVG_CARD_THEMES[theme_name]
+    w, h = 436, 188
+    bar_x, bar_y, bar_w, bar_h = 20, 48, 396, 10
+
+    bar_parts = [f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t["track"]}"/>']
+    if total_tagged > 0 and lang_entries:
+        cur_x = float(bar_x)
+        top_items = lang_entries[:6]
+        shown_sum = sum(c for _, c in top_items)
+        other_cnt = max(0, total_tagged - shown_sum)
+        segments = list(top_items) + ([("Other", other_cnt)] if other_cnt > 0 else [])
+        for idx, (name, cnt) in enumerate(segments):
+            seg_w = (bar_w - (cur_x - bar_x)) if idx == len(segments) - 1 else round((cnt / total_tagged) * bar_w, 2)
+            if seg_w <= 0:
+                continue
+            color = LANG_CARD_COLORS.get(name, "#8b949e")
+            clip_rx = ' rx="5"' if len(segments) == 1 else ""
+            bar_parts.append(
+                f'<rect x="{cur_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}"{clip_rx} fill="{color}"/>'
+            )
+            cur_x += seg_w
+
+    legend_svg = []
+    if not lang_entries:
+        legend_svg.append(
+            f'<text x="20" y="95" font-size="12.5" fill="{t["muted"]}">No language metadata available yet.</text>'
+        )
+    else:
+        for idx, (name, cnt) in enumerate(lang_entries[:6]):
+            col = idx % 2
+            row = idx // 2
+            lx = 20 + col * 202
+            ly = 84 + row * 32
+            pct = round((cnt / total_tagged) * 100) if total_tagged else 0
+            color = LANG_CARD_COLORS.get(name, "#38bdf8")
+            short_name = (name[:15] + "…") if len(name) > 16 else name
+            legend_svg.append(
+                f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{color}"/>'
+                f'<text x="{lx + 16}" y="{ly}" font-size="12" font-weight="600" fill="{t["text"]}">{_svg_escape(short_name)}</text>'
+                f'<text x="{lx + 190}" y="{ly}" text-anchor="end" font-size="11.5" font-family="Consolas, monospace" fill="{t["muted"]}">{cnt} ({pct}%)</text>'
+            )
+
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Top Languages">',
+        f'  <defs><clipPath id="barClip_{theme_name}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/></clipPath></defs>',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+        f'  <text x="20" y="30" font-size="15" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["title"]}">Most Used Languages</text>',
+        f'  <g clip-path="url(#barClip_{theme_name})">{"".join(bar_parts)}</g>',
+        f'  <g font-family="Segoe UI, Ubuntu, sans-serif">{"".join(legend_svg)}</g>',
+        '</svg>',
+    ])
+
+
+def _render_milestones_svg(cards_data, theme_name):
+    t = SVG_CARD_THEMES[theme_name]
+    w, h = 884, 118
+    card_w, card_h, gap, start_x, start_y = 164, 92, 11, 10, 13
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Developer Milestones">',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+    ]
+    for idx, item in enumerate(cards_data[:5]):
+        cx = start_x + idx * (card_w + gap)
+        parts.append(
+            f'  <rect x="{cx}" y="{start_y}" width="{card_w}" height="{card_h}" rx="8" fill="{t["surface"]}" stroke="{t["border"]}"/>'
+            f'  <rect x="{cx + 12}" y="{start_y + 12}" width="34" height="18" rx="4" fill="{item["color"]}"/>'
+            f'  <text x="{cx + 29}" y="{start_y + 24.5}" text-anchor="middle" font-size="10" font-weight="700" font-family="Consolas, monospace" fill="#ffffff">{_svg_escape(item["rank"])}</text>'
+            f'  <text x="{cx + 54}" y="{start_y + 25}" font-size="11" font-weight="600" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["muted"]}">{_svg_escape(item["title"])}</text>'
+            f'  <text x="{cx + 12}" y="{start_y + 56}" font-size="16" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["text"]}">{_svg_escape(item["value"])}</text>'
+            f'  <text x="{cx + 12}" y="{start_y + 76}" font-size="10.5" font-family="Segoe UI, Ubuntu, sans-serif" fill="{t["muted"]}">{_svg_escape(item["sub"])}</text>'
+        )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def generate_analytics_svgs(profile, public_repos, private_repos, output_dir="docs/cards"):
+    os.makedirs(output_dir, exist_ok=True)
+    prof = sanitize_profile(profile, OWNER, len(public_repos))
+    display_name = (prof.get("name") or OWNER).strip()
+    total_repos = len(public_repos) + len(private_repos)
+    orig_count = sum(1 for r in public_repos if not r.get("fork"))
+    orig_pct = round((orig_count / len(public_repos)) * 100) if public_repos else 0
+    total_stars = sum(int(r.get("stargazers_count") or 0) for r in public_repos)
+    total_forks = sum(int(r.get("forks_count") or 0) for r in public_repos)
+    now_dt = datetime.now(timezone.utc)
+    active_90d = 0
+    for r in public_repos:
+        raw_ts = r.get("pushed_at") or r.get("updated_at")
+        if raw_ts:
+            try:
+                dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+                if (now_dt - dt).days <= 90:
+                    active_90d += 1
+            except ValueError:
+                pass
+
+    metrics = {
+        "total_repos": total_repos,
+        "public_count": len(public_repos),
+        "private_count": len(private_repos),
+        "orig_count": orig_count,
+        "orig_pct": orig_pct,
+        "total_stars": total_stars,
+        "total_forks": total_forks,
+        "active_90d": active_90d,
+        "followers": int(prof.get("followers") or 0),
+        "following": int(prof.get("following") or 0),
+    }
+
+    lang_counts = Counter(r.get("language") for r in public_repos if r.get("language"))
+    lang_entries = sorted(lang_counts.items(), key=lambda item: (-item[1], item[0].lower()))
+    total_tagged = sum(c for _, c in lang_entries)
+
+    cat_counts = Counter(categorize_key(r) for r in public_repos)
+    top_cat, top_cat_count = ("Other", 0)
+    non_other = [(c, n) for c, n in cat_counts.items() if c != "Other"]
+    if non_other:
+        top_cat, top_cat_count = sorted(non_other, key=lambda x: (-x[1], x[0]))[0]
+    elif cat_counts:
+        top_cat, top_cat_count = cat_counts.most_common(1)[0]
+
+    tech_badges = detect_tech_stack_badges(public_repos)
+    milestone_cards = [
+        {"rank": "SSS" if total_repos >= 50 else "S", "title": "Portfolio Size", "value": f"{total_repos} Repos", "sub": f"{len(public_repos)} pub · {len(private_repos)} priv", "color": "#2563eb"},
+        {"rank": "A+" if orig_pct >= 60 else "A", "title": "Original Work", "value": f"{orig_count} Projects", "sub": f"{orig_pct}% authored by self", "color": "#059669"},
+        {"rank": "PRO", "title": "Top Specialty", "value": (top_cat[:14] + "…") if len(top_cat) > 15 else top_cat, "sub": f"{top_cat_count} focused repos", "color": "#7c3aed"},
+        {"rank": "LIVE", "title": "Active ≤90d", "value": f"{active_90d} Active", "sub": "Pushed last 90 days", "color": "#d97706"},
+        {"rank": "99+", "title": "Tech & Stack", "value": f"{len(lang_entries)} Langs", "sub": f"{len(tech_badges)} frameworks", "color": "#0891b2"},
+    ]
+
+    for theme_name in ("dark", "light"):
+        with open(os.path.join(output_dir, f"stats-{theme_name}.svg"), "w", encoding="utf-8") as f:
+            f.write(_render_stats_card_svg(display_name, metrics, theme_name))
+        with open(os.path.join(output_dir, f"langs-{theme_name}.svg"), "w", encoding="utf-8") as f:
+            f.write(_render_langs_card_svg(lang_entries, total_tagged, theme_name))
+        with open(os.path.join(output_dir, f"milestones-{theme_name}.svg"), "w", encoding="utf-8") as f:
+            f.write(_render_milestones_svg(milestone_cards, theme_name))
+
+
 if __name__ == "__main__":
     print(f"Generating dashboard for: {OWNER}")
     print(f"Using personal token: {bool(PERSONAL_TOKEN)}")
@@ -1250,6 +1463,9 @@ if __name__ == "__main__":
 
     write_dashboard_json(profile, public_repos, private_repos, pinned_names=pinned_names)
     print("data/dashboard.json updated")
+
+    generate_analytics_svgs(profile, public_repos, private_repos, output_dir="docs/cards")
+    print("docs/cards/*.svg updated")
 
     profile_content = generate_profile_readme(repos, profile, pinned_names=pinned_names)
     profile_status = update_profile_readme(profile_content)

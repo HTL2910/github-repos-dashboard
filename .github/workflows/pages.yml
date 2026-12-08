@@ -66,6 +66,9 @@ jobs:
           if [ -f docs/ecosystem-map.html ]; then
             cp docs/ecosystem-map.html _site/docs/ecosystem-map.html
           fi
+          if [ -d docs/cards ]; then
+            cp -r docs/cards _site/docs/cards
+          fi
       - name: Setup Pages
         if: steps.pages_check.outputs.ready == 'true'
         uses: actions/configure-pages@v4

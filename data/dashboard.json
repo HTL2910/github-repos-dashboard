@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-11T03:24:51Z",
+  "updated_at": "2026-12-11T07:38:20Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -14,7 +14,7 @@
     "avatar_url": "https://avatars.githubusercontent.com/u/98273954?v=4",
     "bio": "https://github.com/HTL2910",
     "created_at": "2022-01-23T15:57:35Z",
-    "public_repos": 46,
+    "public_repos": 49,
     "followers": 1,
     "following": 1,
     "company": null,
@@ -24,6 +24,54 @@
     "html_url": "https://github.com/HTL2910"
   },
   "public_repos": [
+    {
+      "name": "know-you-in-Github",
+      "html_url": "https://github.com/HTL2910/know-you-in-Github",
+      "homepage": "",
+      "description": "AI Agent Skill & zero-dependency CLI to analyze GitHub profiles, score repositories by intent, compare developers, and export architecture maps",
+      "language": "JavaScript",
+      "topics": [],
+      "updated_at": "2026-12-11T07:37:39Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "AI / ML"
+    },
+    {
+      "name": "viral-video-skills",
+      "html_url": "https://github.com/HTL2910/viral-video-skills",
+      "homepage": "",
+      "description": "Standardized AI-video-remake skill playbooks distilled from viral video analysis",
+      "language": null,
+      "topics": [],
+      "updated_at": "2026-12-11T05:21:04Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "AI / ML"
+    },
+    {
+      "name": "crawler-Shoppe",
+      "html_url": "https://github.com/HTL2910/crawler-Shoppe",
+      "homepage": "",
+      "description": "Shopee product crawler browser extension",
+      "language": "JavaScript",
+      "topics": [],
+      "updated_at": "2026-12-11T03:39:55Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "Web / Frontend"
+    },
     {
       "name": "Know-profile-github",
       "html_url": "https://github.com/HTL2910/Know-profile-github",

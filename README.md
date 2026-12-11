@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-11 03:24 UTC`  
-**Total**: **85 repos** (`46` public · `39` private)
+**Updated**: `2026-12-11 07:38 UTC`  
+**Total**: **88 repos** (`49` public · `39` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -43,9 +43,9 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **24** | `██████░░░░░░` 52% |
-| 🤖 AI / ML | **13** | `███░░░░░░░░░` 28% |
-| 🌐 Web / Frontend | **7** | `██░░░░░░░░░░` 15% |
+| 🎮 Unity / Game | **24** | `██████░░░░░░` 49% |
+| 🤖 AI / ML | **15** | `████░░░░░░░░` 31% |
+| 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
 | 📁 Other | **2** | `█░░░░░░░░░░░` 4% |
 
 ## 🔒 Private Repos (39)
@@ -121,10 +121,12 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**Casual-Game**](https://github.com/HTL2910/Casual-Game) | `ShaderLab` | `2024-07-26` | 0 | unity |
 | [**BanMayBay2D**](https://github.com/HTL2910/BanMayBay2D) | `C#` | `2024-03-17` | 0 | 2D unity Basic |
 
-## 🤖 AI / ML (13)
+## 🤖 AI / ML (15)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**know-you-in-Github**](https://github.com/HTL2910/know-you-in-Github) | `JavaScript` | `2026-12-11` | 0 | AI Agent Skill & zero-dependency CLI to analyze GitHub profiles, score repositories by… |
+| [**viral-video-skills**](https://github.com/HTL2910/viral-video-skills) | `-` | `2026-12-11` | 0 | Standardized AI-video-remake skill playbooks distilled from viral video analysis |
 | [**OCR-Text-In-Vcam**](https://github.com/HTL2910/OCR-Text-In-Vcam) | `Python` | `2026-11-26` | 0 | Real-time Windows screen OCR (Vietnamese + English ONNX) with timestamped file logging |
 | [**muse-3-vn-realtime-voice-agent**](https://github.com/HTL2910/muse-3-vn-realtime-voice-agent) | `Python` | `2026-11-22` | 0 | MuseAssistantTeam #3: vn-realtime-voice-agent — AI trợ lý giọng nói realtime trả lời… |
 | [**muse-1-vn-address-autofill**](https://github.com/HTL2910/muse-1-vn-address-autofill) | `Python` | `2026-11-22` | 0 | Muse Company · nhiệm vụ #1: tôi có một bài toán như này : một cửa hàng bán đồ tiêu… |
@@ -139,10 +141,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**OpenCV-with-Python**](https://github.com/HTL2910/OpenCV-with-Python) | `Python` | `2024-11-13` | 0 | OpenCV with Python:Recognition,Detection |
 | [**Graph-based-recommend-system-using-GNN**](https://github.com/HTL2910/Graph-based-recommend-system-using-GNN) | `Jupyter Notebook` | `2024-07-26` | 0 | Đồ án tốt nghiệp |
 
-## 🌐 Web / Frontend (7)
+## 🌐 Web / Frontend (8)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**crawler-Shoppe**](https://github.com/HTL2910/crawler-Shoppe) | `JavaScript` | `2026-12-11` | 0 | Shopee product crawler browser extension |
 | [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-12-08` | 1 | - |
 | [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `Python` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
 | [**social-flow-extension**](https://github.com/HTL2910/social-flow-extension) | `JavaScript` | `2026-11-26` | 0 | Social Flow - Chrome/Edge extension for automated page scrolling and configurable… |

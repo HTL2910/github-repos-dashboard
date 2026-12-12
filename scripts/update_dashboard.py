@@ -19,6 +19,8 @@ import requests
 
 OWNER = os.getenv("GITHUB_REPOSITORY_OWNER") or os.getenv("GITHUB_ACTOR") or "unknown"
 PERSONAL_TOKEN = os.getenv("PERSONAL_ACCESS_TOKEN")
+# Set when a PERSONAL_ACCESS_TOKEN was provided but GitHub rejected it (expired/revoked)
+PAT_REJECTED = False
 # Prefer personal token so we can read private repos and write to the profile repo
 TOKEN = PERSONAL_TOKEN or os.getenv("GITHUB_TOKEN")
 REPO_NAME = os.getenv("GITHUB_REPOSITORY", f"{OWNER}/github-repos-dashboard").split("/")[-1]
@@ -242,7 +244,7 @@ def split_repos(repos):
 
 def resolve_auth_headers():
     """Validate PERSONAL_ACCESS_TOKEN; fall back to GITHUB_TOKEN on 401 so public sync never aborts."""
-    global PERSONAL_TOKEN
+    global PERSONAL_TOKEN, PAT_REJECTED
     if not PERSONAL_TOKEN:
         return
     try:
@@ -252,7 +254,13 @@ def resolve_auth_headers():
         return
     if resp.status_code == 401:
         print("PERSONAL_ACCESS_TOKEN expired/invalid (401); falling back to GITHUB_TOKEN (preserving cached private repo list if present)")
+        print(
+            "::error title=PERSONAL_ACCESS_TOKEN expired::GitHub rejected PERSONAL_ACCESS_TOKEN (401). "
+            "Private repo count is frozen at the cached list and the profile README will NOT be updated. "
+            "Create a new Classic PAT (repo scope) and update the repository secret PERSONAL_ACCESS_TOKEN."
+        )
         PERSONAL_TOKEN = None
+        PAT_REJECTED = True
         fallback_token = os.getenv("GITHUB_TOKEN")
         if fallback_token:
             HEADERS["Authorization"] = f"Bearer {fallback_token}"
@@ -980,6 +988,16 @@ def _write_step_summary(owner: str, public_count: int, private_count: int, profi
     lines = [
         f"## Repos Dashboard Sync — `{owner}`",
         "",
+    ]
+    if PAT_REJECTED:
+        lines += [
+            "> [!CAUTION]",
+            "> `PERSONAL_ACCESS_TOKEN` was rejected by GitHub (expired or revoked). Private repos come from the cached",
+            "> snapshot and the profile README was **not** updated. Create a new Classic PAT (`repo` scope) and update the",
+            "> repository secret `PERSONAL_ACCESS_TOKEN`, then re-run this workflow.",
+            "",
+        ]
+    lines += [
         f"- **Target account**: `{owner}`",
         f"- **Public repos**: **{public_count}**",
         f"- **Private repos** (name + purpose only): **{private_count}**",
@@ -989,6 +1007,14 @@ def _write_step_summary(owner: str, public_count: int, private_count: int, profi
     ]
     with open(summary_path, "a", encoding="utf-8") as f:
         f.write("\n".join(lines))
+
+
+def _set_step_output(name: str, value: str):
+    output_path = os.getenv("GITHUB_OUTPUT")
+    if not output_path:
+        return
+    with open(output_path, "a", encoding="utf-8") as f:
+        f.write(f"{name}={value}\n")
 
 
 def write_dashboard_json(profile, public_repos, private_repos, output_path: str = "data/dashboard.json", pinned_names=None):
@@ -1531,3 +1557,4 @@ if __name__ == "__main__":
         profile_status,
         f"https://{OWNER.lower()}.github.io/{REPO_NAME}/",
     )
+    _set_step_output("pat_rejected", "true" if PAT_REJECTED else "false")

@@ -32,6 +32,7 @@ jobs:
         run: pip install requests
 
       - name: Generate dashboard
+        id: generate
         env:
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,3 +51,11 @@ jobs:
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
           fi
+
+      # Runs after the commit so public data still refreshes, but marks the run as failed
+      # (GitHub then emails the owner) instead of silently succeeding with a stale profile README.
+      - name: Fail if PERSONAL_ACCESS_TOKEN is expired
+        if: steps.generate.outputs.pat_rejected == 'true'
+        run: |
+          echo "::error::PERSONAL_ACCESS_TOKEN was rejected (401). The profile README was not updated and the private repo count is stale. Update the PERSONAL_ACCESS_TOKEN secret and re-run."
+          exit 1

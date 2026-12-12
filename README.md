@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-12 02:31 UTC`  
-**Total**: **88 repos** (`49` public · `39` private)
+**Updated**: `2026-12-12 05:35 UTC`  
+**Total**: **90 repos** (`51` public · `39` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -43,10 +43,10 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **24** | `██████░░░░░░` 49% |
-| 🤖 AI / ML | **15** | `████░░░░░░░░` 31% |
+| 🎮 Unity / Game | **24** | `██████░░░░░░` 47% |
+| 🤖 AI / ML | **15** | `████░░░░░░░░` 29% |
 | 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
-| 📁 Other | **2** | `█░░░░░░░░░░░` 4% |
+| 📁 Other | **4** | `█░░░░░░░░░░░` 8% |
 
 ## 🔒 Private Repos (39)
 
@@ -154,10 +154,12 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**bang-cards-deck**](https://github.com/HTL2910/bang-cards-deck) | `TypeScript` | `2026-11-01` | 0 | - |
 | [**JavaScript-Project**](https://github.com/HTL2910/JavaScript-Project) | `HTML` | `2025-02-17` | 0 | Learn JavaScript |
 
-## 📁 Other (2)
+## 📁 Other (4)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**unkernel**](https://github.com/HTL2910/unkernel) | `-` | `2026-12-12` | 0 | A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second. |
+| [**wasmdroid**](https://github.com/HTL2910/wasmdroid) | `-` | `2026-12-12` | 0 | 📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel… |
 | [**HTL2910**](https://github.com/HTL2910/HTL2910) | `-` | `2026-11-10` | 0 | Config files for my GitHub profile. |
 | [**Power-BI**](https://github.com/HTL2910/Power-BI) | `-` | `2024-08-21` | 0 | Hoc Power BI |
 

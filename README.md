@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-14 07:51 UTC`  
-**Total**: **90 repos** (`51` public · `39` private)
+**Updated**: `2026-12-14 08:05 UTC`  
+**Total**: **95 repos** (`51` public · `44` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -48,17 +48,19 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
 | 📁 Other | **4** | `█░░░░░░░░░░░` 8% |
 
-## 🔒 Private Repos (39)
+## 🔒 Private Repos (44)
 
 | Repo | Purpose |
 |------|---------|
 | **Adventure_3D** | Unity adventure 3D |
 | **AI-Gen-Image-Local** | - |
+| **ai-movie-review-pro** | - |
 | **ai-voice-assistant** | AI Voice Assistant for customer service |
 | **ALl_mockup_app** | mockup for app demo |
 | **android-hidden-api-bypass** | - |
 | **AR_VR_for_Unity** | AR for Unity |
 | **bus_travel** | Travel |
+| **chrome-inject** | - |
 | **create_model** | create model fbx |
 | **dola-render-gateway** | - |
 | **Download_Image_sharepoint** | - |
@@ -74,6 +76,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Machine-Learning-Model** | Use Machine Learning |
 | **Many-feature** | có các chức năng sau này có thể cần dùng |
 | **Misumi_data_Tool** | tool |
+| **mobile-remote** | Same-Gmail Mobile-to-Mobile Remote Control & Secure File Transfer (Android Kotlin + Express/WS + WebRTC + Web PWA) |
 | **muse-6-bxv-address-autofill** | MuseAssistantTeam #6: bxv-address-autofill — Package TypeScript decideAddress cho opilot-pm (BXV Smart Call) |
 | **MUSE-TOOL-VIDEO** | Independent Windows tool for Muse account management and image/video automation |
 | **MuseAssistantTeam** | Công ty AI nhiều tài khoản Muse: chia việc theo sơ đồ công ty, hỏi đáp, duyệt bài, CEO báo cáo |
@@ -86,7 +89,9 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Security_Game** | Security in Game |
 | **shoot-to-win** | - |
 | **SmartPhone-website** | - |
+| **studio-clone** | - |
 | **suggest-in-day** | Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX |
+| **telegram-menu-bot** | bot telegram demo |
 | **tiktok-multi-channel-manager** | - |
 | **Unity_HDRP_Test** | unity project test feature in HDRP |
 | **zalo-bot** | - |

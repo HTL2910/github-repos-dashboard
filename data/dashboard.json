@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-14T07:51:01Z",
+  "updated_at": "2026-12-14T08:05:46Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -872,6 +872,10 @@
       "description": "-"
     },
     {
+      "name": "ai-movie-review-pro",
+      "description": "-"
+    },
+    {
       "name": "ai-voice-assistant",
       "description": "AI Voice Assistant for customer service"
     },
@@ -890,6 +894,10 @@
     {
       "name": "bus_travel",
       "description": "Travel"
+    },
+    {
+      "name": "chrome-inject",
+      "description": "-"
     },
     {
       "name": "create_model",
@@ -952,6 +960,10 @@
       "description": "tool"
     },
     {
+      "name": "mobile-remote",
+      "description": "Same-Gmail Mobile-to-Mobile Remote Control & Secure File Transfer (Android Kotlin + Express/WS + WebRTC + Web PWA)"
+    },
+    {
       "name": "muse-6-bxv-address-autofill",
       "description": "MuseAssistantTeam #6: bxv-address-autofill — Package TypeScript decideAddress cho opilot-pm (BXV Smart Call)"
     },
@@ -1000,8 +1012,16 @@
       "description": "-"
     },
     {
+      "name": "studio-clone",
+      "description": "-"
+    },
+    {
       "name": "suggest-in-day",
       "description": "Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX"
+    },
+    {
+      "name": "telegram-menu-bot",
+      "description": "bot telegram demo"
     },
     {
       "name": "tiktok-multi-channel-manager",

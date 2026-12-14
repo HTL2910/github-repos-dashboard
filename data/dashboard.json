@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-14T08:05:46Z",
+  "updated_at": "2026-12-14T13:44:22Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -922,6 +922,10 @@
     {
       "name": "FloorplanToQOC",
       "description": "FloorplanToQOC predict"
+    },
+    {
+      "name": "From-N-To-N",
+      "description": "research about number"
     },
     {
       "name": "Game-with-AI",

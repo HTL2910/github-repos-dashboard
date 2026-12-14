@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-14 08:05 UTC`  
-**Total**: **95 repos** (`51` public · `44` private)
+**Updated**: `2026-12-14 13:44 UTC`  
+**Total**: **96 repos** (`51` public · `45` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -48,7 +48,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
 | 📁 Other | **4** | `█░░░░░░░░░░░` 8% |
 
-## 🔒 Private Repos (44)
+## 🔒 Private Repos (45)
 
 | Repo | Purpose |
 |------|---------|
@@ -67,6 +67,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **face-shake-3d** | 3D portrait bust animator (Three.js PBR + MediaPipe 478 landmarks + speed control + RTMP output) |
 | **Fit-Snap** | - |
 | **FloorplanToQOC** | FloorplanToQOC predict |
+| **From-N-To-N** | research about number |
 | **Game-with-AI** | - |
 | **Gift** | myGift |
 | **hoplongtech_tool_web** | hoplongtech craw |

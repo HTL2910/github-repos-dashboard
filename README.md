@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-14 13:44 UTC`  
-**Total**: **96 repos** (`51` public · `45` private)
+**Updated**: `2026-12-15 10:11 UTC`  
+**Total**: **98 repos** (`51` public · `47` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -48,7 +48,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
 | 📁 Other | **4** | `█░░░░░░░░░░░` 8% |
 
-## 🔒 Private Repos (45)
+## 🔒 Private Repos (47)
 
 | Repo | Purpose |
 |------|---------|
@@ -79,6 +79,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Misumi_data_Tool** | tool |
 | **mobile-remote** | Same-Gmail Mobile-to-Mobile Remote Control & Secure File Transfer (Android Kotlin + Express/WS + WebRTC + Web PWA) |
 | **muse-6-bxv-address-autofill** | MuseAssistantTeam #6: bxv-address-autofill — Package TypeScript decideAddress cho opilot-pm (BXV Smart Call) |
+| **muse-8-bai-toan-doanh-nghiep-hien-tai-trong-tho** | MuseAssistantTeam · #8: Bài toán doanh nghiệp hiện tại trong thời đại AI phát triển (2026)AI không còn là xu hướng tương lai – nó đang trở thành nền tảng cốt lõi của mọi ngành nghề. Đến năm 2026, adop |
+| **muse-9-lean-ai-ops-platform** | MuseAssistantTeam · #9: lean-ai-ops-platform — Bản thiết kế kiến trúc & prototype Lean AI Ops Platform cho doanh nghiệp 50 nhân sự |
 | **MUSE-TOOL-VIDEO** | Independent Windows tool for Muse account management and image/video automation |
 | **MuseAssistantTeam** | Công ty AI nhiều tài khoản Muse: chia việc theo sơ đồ công ty, hỏi đáp, duyệt bài, CEO báo cáo |
 | **my-gift** | unity |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-14T13:44:22Z",
+  "updated_at": "2026-12-15T10:11:36Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -970,6 +970,14 @@
     {
       "name": "muse-6-bxv-address-autofill",
       "description": "MuseAssistantTeam #6: bxv-address-autofill — Package TypeScript decideAddress cho opilot-pm (BXV Smart Call)"
+    },
+    {
+      "name": "muse-8-bai-toan-doanh-nghiep-hien-tai-trong-tho",
+      "description": "MuseAssistantTeam · #8: Bài toán doanh nghiệp hiện tại trong thời đại AI phát triển (2026)AI không còn là xu hướng tương lai – nó đang trở thành nền tảng cốt lõi của mọi ngành nghề. Đến năm 2026, adoption AI trong doanh nghiệp toàn cầu đã đạt 85%, theo dữ liệu Gartner. Tuy nhiên,"
+    },
+    {
+      "name": "muse-9-lean-ai-ops-platform",
+      "description": "MuseAssistantTeam · #9: lean-ai-ops-platform — Bản thiết kế kiến trúc & prototype Lean AI Ops Platform cho doanh nghiệp 50 nhân sự"
     },
     {
       "name": "MUSE-TOOL-VIDEO",

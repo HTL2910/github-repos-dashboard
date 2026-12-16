@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-16 08:49 UTC`  
-**Total**: **101 repos** (`53` public · `48` private)
+**Updated**: `2026-12-16 10:49 UTC`  
+**Total**: **102 repos** (`54` public · `48` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -43,9 +43,9 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **24** | `█████░░░░░░░` 45% |
+| 🎮 Unity / Game | **24** | `█████░░░░░░░` 44% |
 | 🤖 AI / ML | **15** | `███░░░░░░░░░` 28% |
-| 🌐 Web / Frontend | **9** | `██░░░░░░░░░░` 17% |
+| 🌐 Web / Frontend | **10** | `██░░░░░░░░░░` 19% |
 | 📁 Other | **5** | `█░░░░░░░░░░░` 9% |
 
 ## 🔒 Private Repos (48)
@@ -150,10 +150,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**OpenCV-with-Python**](https://github.com/HTL2910/OpenCV-with-Python) | `Python` | `2024-11-13` | 0 | OpenCV with Python:Recognition,Detection |
 | [**Graph-based-recommend-system-using-GNN**](https://github.com/HTL2910/Graph-based-recommend-system-using-GNN) | `Jupyter Notebook` | `2024-07-26` | 0 | Đồ án tốt nghiệp |
 
-## 🌐 Web / Frontend (9)
+## 🌐 Web / Frontend (10)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**ownX**](https://github.com/HTL2910/ownX) | `HTML` | `2026-12-16` | 0 | Build Your Own X - Vietnamese visual learning labs, interactive mind map & knowledge hub |
 | [**doc-lookup-mcp**](https://github.com/HTL2910/doc-lookup-mcp) | `Python` | `2026-12-15` | 0 | Read-only MCP server (Python) to search and read a local folder of Markdown, text and… |
 | [**crawler-Shoppe**](https://github.com/HTL2910/crawler-Shoppe) | `JavaScript` | `2026-12-11` | 0 | Shopee product crawler browser extension |
 | [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-12-08` | 1 | - |

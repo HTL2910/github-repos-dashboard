@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-16T08:49:00Z",
+  "updated_at": "2026-12-16T10:49:42Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -14,7 +14,7 @@
     "avatar_url": "https://avatars.githubusercontent.com/u/98273954?v=4",
     "bio": "https://github.com/HTL2910",
     "created_at": "2022-01-23T15:57:35Z",
-    "public_repos": 53,
+    "public_repos": 54,
     "followers": 1,
     "following": 3,
     "company": null,
@@ -24,6 +24,22 @@
     "html_url": "https://github.com/HTL2910"
   },
   "public_repos": [
+    {
+      "name": "ownX",
+      "html_url": "https://github.com/HTL2910/ownX",
+      "homepage": "",
+      "description": "Build Your Own X - Vietnamese visual learning labs, interactive mind map & knowledge hub",
+      "language": "HTML",
+      "topics": [],
+      "updated_at": "2026-12-16T09:29:14Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "Web / Frontend"
+    },
     {
       "name": "build-your-own-x",
       "html_url": "https://github.com/HTL2910/build-your-own-x",

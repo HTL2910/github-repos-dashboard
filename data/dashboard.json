@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-15T10:11:36Z",
+  "updated_at": "2026-12-16T08:49:00Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -14,7 +14,7 @@
     "avatar_url": "https://avatars.githubusercontent.com/u/98273954?v=4",
     "bio": "https://github.com/HTL2910",
     "created_at": "2022-01-23T15:57:35Z",
-    "public_repos": 51,
+    "public_repos": 53,
     "followers": 1,
     "following": 3,
     "company": null,
@@ -24,6 +24,38 @@
     "html_url": "https://github.com/HTL2910"
   },
   "public_repos": [
+    {
+      "name": "build-your-own-x",
+      "html_url": "https://github.com/HTL2910/build-your-own-x",
+      "homepage": "https://codecrafters.io",
+      "description": "Master programming by recreating your favorite technologies from scratch.",
+      "language": null,
+      "topics": [],
+      "updated_at": "2026-12-16T04:04:30Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "Other"
+    },
+    {
+      "name": "doc-lookup-mcp",
+      "html_url": "https://github.com/HTL2910/doc-lookup-mcp",
+      "homepage": "",
+      "description": "Read-only MCP server (Python) to search and read a local folder of Markdown, text and HTML documents. BM25, diacritics-insensitive, path-safe.",
+      "language": "Python",
+      "topics": [],
+      "updated_at": "2026-12-15T17:54:59Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "private": false,
+      "is_template": false,
+      "pinned": false,
+      "category": "Web / Frontend"
+    },
     {
       "name": "unkernel",
       "html_url": "https://github.com/HTL2910/unkernel",
@@ -966,6 +998,10 @@
     {
       "name": "mobile-remote",
       "description": "Same-Gmail Mobile-to-Mobile Remote Control & Secure File Transfer (Android Kotlin + Express/WS + WebRTC + Web PWA)"
+    },
+    {
+      "name": "muse-10-vn-dealer-sourcing-ai",
+      "description": "MuseAssistantTeam · #10: vn-dealer-sourcing-ai — Bạn là chuyên gia AI Agent Project Manager chuyên về B2B dealer Việt Nam, có hơn 10 năm kinh nghiệm tư vấn cho các hệ thống AI giải quyết vấn đề của nhà phân phối và đại lý. Tạo ra một **Dự án AI toàn diện** tên là: **DealerAI - Hệ"
     },
     {
       "name": "muse-6-bxv-address-autofill",

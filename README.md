@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-15 10:11 UTC`  
-**Total**: **98 repos** (`51` public · `47` private)
+**Updated**: `2026-12-16 08:49 UTC`  
+**Total**: **101 repos** (`53` public · `48` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -43,12 +43,12 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 | Domain | Public Repos | Share |
 |--------|-------------:|-------|
-| 🎮 Unity / Game | **24** | `██████░░░░░░` 47% |
-| 🤖 AI / ML | **15** | `████░░░░░░░░` 29% |
-| 🌐 Web / Frontend | **8** | `██░░░░░░░░░░` 16% |
-| 📁 Other | **4** | `█░░░░░░░░░░░` 8% |
+| 🎮 Unity / Game | **24** | `█████░░░░░░░` 45% |
+| 🤖 AI / ML | **15** | `███░░░░░░░░░` 28% |
+| 🌐 Web / Frontend | **9** | `██░░░░░░░░░░` 17% |
+| 📁 Other | **5** | `█░░░░░░░░░░░` 9% |
 
-## 🔒 Private Repos (47)
+## 🔒 Private Repos (48)
 
 | Repo | Purpose |
 |------|---------|
@@ -78,6 +78,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Many-feature** | có các chức năng sau này có thể cần dùng |
 | **Misumi_data_Tool** | tool |
 | **mobile-remote** | Same-Gmail Mobile-to-Mobile Remote Control & Secure File Transfer (Android Kotlin + Express/WS + WebRTC + Web PWA) |
+| **muse-10-vn-dealer-sourcing-ai** | MuseAssistantTeam · #10: vn-dealer-sourcing-ai — Bạn là chuyên gia AI Agent Project Manager chuyên về B2B dealer Việt Nam, có hơn 10 năm kinh nghiệm tư vấn cho các hệ thống AI giải quyết vấn đề của nh |
 | **muse-6-bxv-address-autofill** | MuseAssistantTeam #6: bxv-address-autofill — Package TypeScript decideAddress cho opilot-pm (BXV Smart Call) |
 | **muse-8-bai-toan-doanh-nghiep-hien-tai-trong-tho** | MuseAssistantTeam · #8: Bài toán doanh nghiệp hiện tại trong thời đại AI phát triển (2026)AI không còn là xu hướng tương lai – nó đang trở thành nền tảng cốt lõi của mọi ngành nghề. Đến năm 2026, adop |
 | **muse-9-lean-ai-ops-platform** | MuseAssistantTeam · #9: lean-ai-ops-platform — Bản thiết kế kiến trúc & prototype Lean AI Ops Platform cho doanh nghiệp 50 nhân sự |
@@ -149,10 +150,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**OpenCV-with-Python**](https://github.com/HTL2910/OpenCV-with-Python) | `Python` | `2024-11-13` | 0 | OpenCV with Python:Recognition,Detection |
 | [**Graph-based-recommend-system-using-GNN**](https://github.com/HTL2910/Graph-based-recommend-system-using-GNN) | `Jupyter Notebook` | `2024-07-26` | 0 | Đồ án tốt nghiệp |
 
-## 🌐 Web / Frontend (8)
+## 🌐 Web / Frontend (9)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**doc-lookup-mcp**](https://github.com/HTL2910/doc-lookup-mcp) | `Python` | `2026-12-15` | 0 | Read-only MCP server (Python) to search and read a local folder of Markdown, text and… |
 | [**crawler-Shoppe**](https://github.com/HTL2910/crawler-Shoppe) | `JavaScript` | `2026-12-11` | 0 | Shopee product crawler browser extension |
 | [**Know-profile-github**](https://github.com/HTL2910/Know-profile-github) | `JavaScript` | `2026-12-08` | 1 | - |
 | [**github-repos-dashboard**](https://github.com/HTL2910/github-repos-dashboard) | `Python` | `2026-11-27` | 1 | Automated overview & manager for all personal GitHub repositories. Helps the owner and… |
@@ -162,10 +164,11 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | [**bang-cards-deck**](https://github.com/HTL2910/bang-cards-deck) | `TypeScript` | `2026-11-01` | 0 | - |
 | [**JavaScript-Project**](https://github.com/HTL2910/JavaScript-Project) | `HTML` | `2025-02-17` | 0 | Learn JavaScript |
 
-## 📁 Other (4)
+## 📁 Other (5)
 
 | Repo | Language | Updated | Stars | Description |
 |------|----------|---------|------:|-------------|
+| [**build-your-own-x**](https://github.com/HTL2910/build-your-own-x) | `-` | `2026-12-16` | 0 | Master programming by recreating your favorite technologies from scratch. |
 | [**unkernel**](https://github.com/HTL2910/unkernel) | `-` | `2026-12-12` | 0 | A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second. |
 | [**wasmdroid**](https://github.com/HTL2910/wasmdroid) | `-` | `2026-12-12` | 0 | 📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel… |
 | [**HTL2910**](https://github.com/HTL2910/HTL2910) | `-` | `2026-11-10` | 0 | Config files for my GitHub profile. |

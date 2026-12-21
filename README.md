@@ -6,8 +6,8 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 
 **Web Dashboard**: [https://htl2910.github.io/github-repos-dashboard/](https://htl2910.github.io/github-repos-dashboard/)  
 **Ecosystem Architecture Map (Archify)**: [https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html](https://htl2910.github.io/github-repos-dashboard/docs/ecosystem-map.html)  
-**Updated**: `2026-12-16 10:49 UTC`  
-**Total**: **102 repos** (`54` public · `48` private)
+**Updated**: `2026-12-21 05:09 UTC`  
+**Total**: **104 repos** (`54` public · `50` private)
 
 > **Using this for your own GitHub Profile?**
 > 1. [Use this template](https://github.com/new?template_owner=HTL2910&template_name=github-repos-dashboard&name=github-repos-dashboard&description=Automated%20GitHub%20repos%20dashboard%20and%20dynamic%20profile%20README&visibility=public) (or [Fork this repo](https://github.com/HTL2910/github-repos-dashboard/fork))
@@ -48,7 +48,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | 🌐 Web / Frontend | **10** | `██░░░░░░░░░░` 19% |
 | 📁 Other | **5** | `█░░░░░░░░░░░` 9% |
 
-## 🔒 Private Repos (48)
+## 🔒 Private Repos (50)
 
 | Repo | Purpose |
 |------|---------|
@@ -70,6 +70,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **From-N-To-N** | research about number |
 | **Game-with-AI** | - |
 | **Gift** | myGift |
+| **haki-releases** | Public APK release mirror for Haki Huyen Thoai |
 | **hoplongtech_tool_web** | hoplongtech craw |
 | **kahi-ai-pro** | - |
 | **kiem-cu-duong-xua** | Kiếm Cũ Đường Xưa — game nhập vai kiếm hiệp 2.5D chơi trên trình duyệt (Vite + TypeScript + PixiJS) |
@@ -93,6 +94,7 @@ Automated GitHub repository catalog, zero-rate-limit static Web Dashboard (`data
 | **Security_Game** | Security in Game |
 | **shoot-to-win** | - |
 | **SmartPhone-website** | - |
+| **stickman-viet** | Làm hàng loạt video người que tiếng Việt 9:16 |
 | **studio-clone** | - |
 | **suggest-in-day** | Suggest in Day - Offline Flutter Android app with 100,000 daily Vietnamese advice cards and Gift Box VFX |
 | **telegram-menu-bot** | bot telegram demo |

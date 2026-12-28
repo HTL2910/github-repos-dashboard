@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "HTL2910",
-  "updated_at": "2026-12-21T05:09:43Z",
+  "updated_at": "2026-12-28T03:19:25Z",
   "pinned_repos": [
     "Know-profile-github",
     "github-repos-dashboard",
@@ -29,9 +29,9 @@
       "html_url": "https://github.com/HTL2910/ownX",
       "homepage": "",
       "description": "Build Your Own X - Vietnamese visual learning labs, interactive mind map & knowledge hub",
-      "language": "HTML",
+      "language": "JavaScript",
       "topics": [],
-      "updated_at": "2026-12-16T09:29:14Z",
+      "updated_at": "2026-12-21T10:33:35Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 0,
@@ -1102,6 +1102,14 @@
     {
       "name": "Unity_HDRP_Test",
       "description": "unity project test feature in HDRP"
+    },
+    {
+      "name": "viai-hub-patch",
+      "description": "ViAI Hub 1.0.0 — bản Full License (patch local, private backup)"
+    },
+    {
+      "name": "XinChaoStudio",
+      "description": "Xin Chao Studio - custom build of Xuong Phim Viet 1.1.9"
     },
     {
       "name": "zalo-bot",
